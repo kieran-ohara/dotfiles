@@ -2,5 +2,8 @@
   "trustedformulae": [
     "asmvik/formulae/skhd",
     "avivsinai/tap/bitbucket-cli"
+  ],
+  "trustedcasks": [
+    "stablyai/orca/orca"
   ]
 }

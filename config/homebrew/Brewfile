@@ -40,6 +40,7 @@ cask 'session-manager-plugin'
 # cask 'sizzy'
 cask 'slack'
 cask 'spotify'
+cask 'stablyai/orca/orca'
 cask 'suspicious-package'
 # cask 'tailscale-app'
 cask 'tower'
@@ -100,3 +101,4 @@ brew 'uv'
 brew 'worktrunk'
 brew 'xdg-ninja', head: true
 brew 'zoxide'
+
