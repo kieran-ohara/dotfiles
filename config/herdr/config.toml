@@ -30,6 +30,7 @@ last_pane = "prefix+;"
 # Follow the host terminal's ANSI palette rather than duplicating tmux themes.
 name = "terminal"
 
+auto_switch = false
 [ui]
 # tmux presents its window list at the bottom.
 tab_bar_position = "bottom"
