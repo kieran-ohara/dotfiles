@@ -112,6 +112,18 @@ against what actually ships:
   commits, its own spec - and never amends the old one. Amending to match
   delivered scope applies only while that feature is in flight.
 
+When relaying review feedback on a document - a spec requirement, a scenario,
+a success criterion - quote the wording in question in the chat (before and
+after, if it changed), not just its identifier. "FR-018 tightened" forces a
+trip to the diff; the two lines it refers to do not.
+
+### Planning codes stay in the plan
+
+Local planning codes - spec-kit task numbers (`T012`), story and requirement
+codes (`US-04`, `FR-12`), spec or plan sections (`per spec.md §4`) - stay in
+the plan. They never appear in code, comments or commits; the code and its
+history describe the behaviour on their own terms.
+
 ## Git
 
 ### Commit Style
@@ -127,6 +139,12 @@ local `main`.
 
 Open a pull request's description with a brief "why" - context for the
 change - ahead of the summary of what was done.
+
+On a branch that already has a pull request, commit and push each accepted
+change as it is made rather than holding it locally - review happens on
+GitHub's diff, and the history gets squashed later. Push fast-forward; a
+pull request's branch is force-pushed only to rebase it onto its trunk, and
+only after asking.
 
 ### Stacks
 
@@ -149,3 +167,15 @@ When cleaning up a finished feature:
   refuses them.
 - Remote branches are usually auto-deleted on merge; confirm with
   `git ls-remote --heads origin '<pattern>'` before assuming they linger.
+
+## Diagrams
+
+Draw diagrams in Mermaid rather than ASCII or prose. It renders natively in
+GitHub, so a diagram stays readable in the file where it lives.
+
+When a change moves, removes or re-parents parts of a tree - components,
+modules, services - show that tree before and after rather than describing it.
+The trigger is the shape changing, not a node's contents. It goes in the plan
+where there is one, and in the pull request description otherwise. This is the
+shape the diff cannot show, so it is not the file summary reviewers are told to
+read for themselves.

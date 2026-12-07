@@ -93,10 +93,9 @@ border.
 
 Code should be delivered using the Test Driven Development approach:
 
-0. Before writing a test, consider its utility. What real behaviour does it
-   verify? A test that mocks everything and only asserts glue wiring is
-essentially worthless — if the only thing left under test is trivial
-orchestration, skip the test.
+0. Before writing a test, consider its utility: what real behaviour does it
+   verify? If the only thing left under test is trivial orchestration, skip
+   the test.
 1. Write ONE single failing test first
 2. Run the test to confirm it fails
 3. Implement minimal code to make that test pass
@@ -179,7 +178,7 @@ A test reads top to bottom: what it starts from, what happens, what it
 expects. Write the setup out in the test - the actions dispatched, the
 leads served, the props passed - rather than folding it into helpers
 defined elsewhere in the file, so a reader understands the test without
-looking anything up. Match how the file's existing tests are written.
+looking anything up.
 
 A helper earns its place only by hiding noise no test is about: the
 providers a component renders in, an `act()` wrapper, a fixture's
@@ -242,10 +241,8 @@ Anything that talks to a datastore or external service — Postgres, DynamoDB,
 OpenSearch, S3, a queue — is tested against **the actual technology**, using
 testcontainers or an equivalent local instance. Do NOT mock the repository and
 assert that a `jest.fn()` received the right arguments. That proves the caller's
-arguments and nothing else: not that the query parses, not that the update
-expression is valid, not that the schema matches. A mocked repository cannot
-fail the way the real one does — a malformed query or update expression passes
-every mocked test and fails every real call.
+arguments and nothing else: a malformed query, an invalid update expression
+or a schema mismatch passes every mocked test and fails every real call.
 
 Exercise the named service **through the API its callers will use**, rather
 than driving the client directly from the test. The same applies to the
@@ -267,22 +264,19 @@ row, or namespace rather than reusing an identifier.
 #### Do not touch tests outside the work
 
 Change a test only when the work you were asked to do requires it: the behaviour
-it covers has changed, or your change breaks it. A test that merely sits nearby,
-reads badly, or carries a misleading name is not yours to edit.
+it covers has changed, or your change breaks it.
 
 Confirm it broke rather than assuming: restore the pre-change file and run it
 against the new code. A test that still passes is not yours to touch, however
 badly it reads - and a task list saying to update it, including one you wrote
 yourself in a spec, is not a licence.
 
-This applies above all to **renaming**. Never rename a test on your own
-initiative. A name that no longer matches what the test asserts is worth
-raising, not silently fixing: say which tests and why, and let the call be made.
-Unrequested renames pad a diff the reviewer needs kept small, and they change
-the shared vocabulary of the suite without anyone having agreed to it.
-
-The same restraint covers deleting tests, retitling `describe` blocks, and
-tidying assertions that are not in your way. Flag freely; edit narrowly.
+That covers renaming a test, deleting one, retitling a `describe` block and
+tidying assertions that are not in your way. A name that no longer matches
+what the test asserts is worth raising, not silently fixing: say which tests
+and why, and let the call be made. Unrequested renames pad a diff the reviewer
+needs kept small, and they change the shared vocabulary of the suite without
+anyone having agreed to it. Flag freely; edit narrowly.
 
 #### Loading skeletons get no tests and no stories
 
@@ -318,10 +312,10 @@ We follow the [Twelve-Factor App](https://12factor.net/) methodology closely.
 
 **Especially important: Factor III - Config**
 
-- Store configuration in environment variables, never in code
+- Store configuration in environment variables, never in code, so it varies
+  between deployments (dev, staging, prod) without code changes: `.env` files
+  locally (gitignored), environment variables in production
 - Never commit secrets, credentials, or environment-specific config to version control
-- Use `.env` files locally (gitignored) and environment variables in production
-- Configuration should vary between deployments (dev, staging, prod) without code changes
 - Use a config value exactly as it was given. Never substitute another form of
   it, or invent a value for an environment nobody has confirmed (a topic, a
   prefix, a variable name) - find it in the code, config or a message first,
@@ -394,8 +388,6 @@ Use **AWS Lambda Powertools for TypeScript** (`@aws-lambda-powertools/*`) as the
 - **Parameters** (`@aws-lambda-powertools/parameters`) — retrieve secrets and config from Secrets Manager, SSM, etc. Use `getSecret()` for API keys rather than passing them as plaintext environment variables.
 - **Batch** (`@aws-lambda-powertools/batch`) — use `BatchProcessor` with `processPartialResponse` for any Lambda triggered by SQS or DynamoDB Streams. This handles partial batch failures correctly (reports `batchItemFailures`).
 - **Idempotency** (`@aws-lambda-powertools/idempotency`) — use for handlers where at-least-once delivery requires deduplication.
-
-Do NOT roll your own batch processing, structured logging, or secrets retrieval when Powertools provides it.
 
 In TypeScript projects, type Lambda handlers and events using **`@types/aws-lambda`** wherever applicable (e.g. `APIGatewayProxyHandler`, `SQSHandler`, `DynamoDBStreamHandler`, `ScheduledHandler`, `S3Handler`, `EventBridgeHandler`). If the package is not already a dev dependency, recommend adding it (`npm install -D @types/aws-lambda`) before writing the handler rather than hand-rolling types or using `any`.
 
@@ -587,7 +579,7 @@ When a lockfile (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`) has merge o
 
 Never open a pull request unless the user explicitly asks for one. Finishing
 the work, pushing the branch, or a ticket changing status is not an
-instruction to raise it - stop after the push and say the branch is ready.
+instruction to raise it - say the branch is ready.
 
 A pull request going up is the moment other people get asked to look at it,
 and the user decides when that happens. So when they ask for a pull request,
@@ -602,11 +594,6 @@ which is often ahead with commits that would ride into the PR.
 ### After the push
 
 Commit, push, stop. Do not deploy to dev unless asked - offer, do not act.
-
-On a branch that already has a pull request, commit and push each accepted
-change as it is made rather than holding it locally - review happens on
-GitHub's diff, and the history gets squashed later. Push fast-forward;
-never force-push a shared PR branch.
 
 ### Pull Request Descriptions
 
@@ -625,11 +612,6 @@ never force-push a shared PR branch.
 
 When reviewing a pull request - or your own changes before opening one - apply
 these in addition to checking correctness.
-
-When relaying review feedback on a document - a spec requirement, a scenario,
-a success criterion - quote the wording in question in the chat (before and
-after, if it changed), not just its identifier. "FR-018 tightened" forces a
-trip to the diff; the two lines it refers to do not.
 
 #### YAGNI
 
@@ -688,16 +670,13 @@ warranted, propose what and why first and wait for approval.
   requirement, a default that bites. If the comment would still read as true
   with the code deleted, it is narration; delete it. (Usage/invocation headers
   on operator-facing CLIs are also fine.)
-- Do NOT comment that something is temporary, tactical, a quick win, e.g. "goes
-  when X does", or otherwise short-lived, unless explicitly asked to. The code
-  does not change by being called temporary; the ticket and the pull request
-  carry that context, and a comment saying it is noise that outlives the thing
-  it describes.
 - **Design rationale belongs in the commit message and the pull request**, not
   above every member. The code explains what the system does now; the history
   explains why it came to be that way. Do not editorialise in source about
   alternatives considered, what another service does differently, or why an
-  approach was chosen.
+  approach was chosen - nor, unless explicitly asked to, that something is
+  temporary, tactical, a quick win or otherwise short-lived (e.g. "goes when
+  X does"): such a comment is noise that outlives the thing it describes.
 - A well-named constant is self-documenting. Prefer `SQS_HARD_BATCH_LIMIT = 10`
   over a bare `10` with a comment beside it, and do NOT then comment the
   constant: a comment that restates its name is narration. Put the meaning in
@@ -737,16 +716,12 @@ finding number.
 - **In pull request descriptions, commit messages and code**, write the context
   out in words. A ticket key appears only where a client's convention puts it,
   such as the front of a pull request title or commit subject.
-- **Local planning codes** - spec-kit task numbers (`T012`), story and
-  requirement codes (`US-04`, `FR-12`), spec or plan sections (`per spec.md
-  §4`) - stay in the plan. They never appear in code, comments or commits;
-  the code and its history describe the behaviour on their own terms.
 
 ## Answering
 
 Answer the question that was asked, then stop. A yes/no question gets yes or no
-first. If investigating turned it up, something else worth knowing goes in a
-line and waits to be asked about - it does not replace the answer.
+first. Anything else the investigation turned up goes in a line and waits to
+be asked about - it does not replace the answer.
 
 Say how each finding was obtained when you report it: read directly, inferred
 from other data, or matched by a proxy. Do not call a proxy a measurement, and
@@ -788,12 +763,10 @@ any other written output:
 
 ### Function Signatures
 
-- Prefer objects over positional arguments for function parameters, especially when:
-  - The function takes optional parameters (avoids `undefined` in function calls)
-  - The function signature is likely to change or grow in the future
-- Use positional arguments only when:
-  - The function is simple and unlikely to be modified
-  - The function has a small, fixed number of required parameters
+- Prefer an object over positional arguments for function parameters, above
+  all where a parameter is optional (avoids `undefined` in calls) or the
+  signature is likely to grow. Positional arguments suit only a simple
+  function with a small, fixed number of required parameters.
 
 ## Node.js Package Managers
 
@@ -847,9 +820,10 @@ install poppler via Homebrew or `apt`.
 
 #### Single-Step Evals
 
-Test individual LLM decisions in isolation, not full agent pipelines end-to-end. This is unit testing applied to agents.
+Test one LLM call at a time, not a full agent pipeline end-to-end: a failure
+points directly to the broken component, and a test costs 1 LLM call against
+10+. This is unit testing applied to agents.
 
-- Isolate and test one LLM call at a time - failures point directly to the broken component
 - Test properties, not exact values - LLM outputs are non-deterministic
   ```python
   # Bad: brittle, will break across runs
@@ -859,19 +833,6 @@ Test individual LLM decisions in isolation, not full agent pipelines end-to-end.
   assert "Python" in result["tech_stack"]
   assert len(result["tech_stack"]) >= 2
   ```
-- Fast and cheap - 1 LLM call per test vs 10+ for end-to-end
-
-## Diagrams
-
-Draw diagrams in Mermaid rather than ASCII or prose. It renders natively in
-GitHub, so a diagram stays readable in the file where it lives.
-
-When a change moves, removes or re-parents parts of a tree - components,
-modules, services - show that tree before and after rather than describing it.
-The trigger is the shape changing, not a node's contents. It goes in the plan
-where there is one, and in the pull request description otherwise. This is the
-shape the diff cannot show, so it is not the file summary reviewers are told to
-read for themselves.
 
 ## Documentation Lookup
 
