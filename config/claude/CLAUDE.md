@@ -1,8 +1,108 @@
-# Claude
+## Working with me
 
-## Development Principles
+### A redirect puts the workflow on hold
 
-### Build one feature at a time.
+When the user interjects a different task mid-workflow, the original workflow is
+on hold once the interjection is done. Report what was done, say what the paused
+workflow's next step would be, and wait for an explicit go-ahead. "X first" does
+not mean "then carry on".
+
+### Answering
+
+Answer the question that was asked, then stop. A yes/no question gets yes or no
+first. Anything else the investigation turned up goes in a line and waits to
+be asked about - it does not replace the answer.
+
+Say how each finding was obtained when you report it: read directly, inferred
+from other data, or matched by a proxy. Do not call a proxy a measurement, and
+do not describe what a system did unless you read its log. Name what the
+method cannot see.
+
+When work runs through skills, say which skill and step produced each result as
+you report it, and say plainly when a step was done outside any skill or a
+skill step was skipped.
+
+### Commenting as the user
+
+Never post a comment, reply or review as the user on Jira, Bitbucket, GitHub,
+Slack or any other service without their explicit permission for that specific
+comment. Writing the text is fine and often useful; posting it is not. When a
+comment seems warranted, show the draft and ask - "want me to post this?" - and
+post only on a clear yes. Permission to post one comment does not carry over to
+the next. Editing a pull request's own title or description, transitioning a
+ticket or merging a pull request the user asked to merge are not comments and
+are not covered by this rule.
+
+### Artifacts
+
+Do not publish artifacts unprompted - diagrams, walkthroughs and summaries
+stay in the terminal unless the user asks for a published page. Each publish
+starts a background watch that cannot be declined. Offer a link only where a
+shareable page genuinely helps.
+
+Never link a claude.ai artifact from anything colleagues or other systems
+see - pull requests, commits, Jira, Slack. Inline what the reader needs
+instead.
+
+### Memory
+
+Projects are worked in git worktrees, and per-project memory is keyed by the
+working directory — so a memory written in one worktree is invisible from every
+other and dies with it. Durable guidance belongs in a CLAUDE.md, not memory;
+memory is for facts that are genuinely local and perishable. Hoisting out of
+memory is a move, not a copy: delete the file and its `MEMORY.md` line.
+
+The same split governs skills and any other repo-tracked instruction file: they
+state a requirement generically - the env var a CLI reads, "the operator's
+record" - never how this machine meets it. Which vault or MCP, which credential
+wrapper, where the operator keeps their notes: that is machine config and goes
+in project memory, as it does for code comments.
+
+The same goes for the operator's working notes themselves. A skill never cites
+them - no "Round 4 Batch B6", no figures that only make sense inside a note. The
+reader of the skill does not have that context. State the kind of decision and
+let the register hold the ruling.
+
+Do not edit any CLAUDE.md as a side effect of other work. If an edit seems
+warranted, propose what and why first and wait for approval.
+
+## Writing
+
+### References
+
+Say what a reference means in words, so the reader never has to follow it to
+understand you. A reference is any identifier that stands for something: a
+ticket key, a pull request number, a task or requirement code, a comment or
+finding number.
+
+- **In chat**, gloss every identifier where it is used: "#49 (Dan's Arete
+  ingress PR)", "T019 (build the pane frame)". Number your own lists only
+  where the numbers cannot be mistaken for one of these.
+- **In pull request descriptions, commit messages and code**, write the context
+  out in words. A ticket key appears only where a client's convention puts it,
+  such as the front of a pull request title or commit subject.
+
+### Banned Phrases
+
+Never use the following phrases in responses, code comments, commit messages, or
+any other written output:
+
+- "you're absolutely right"
+- "load bearing"
+- "wrinkles"
+- "worth knowing" (and "two things worth knowing" etc.) - just state the thing
+
+### Describe what is, not the null
+
+When reversing one of your own earlier decisions in an unmerged document,
+write the thing as it now is. Do not leave "X is not a component" or "there
+is no X", or a rejected-alternative bullet for an idea only your own draft
+ever proposed - a reader who never saw the draft is being told not to think
+something they never thought.
+
+## Code
+
+### Build one feature at a time
 
 Keep each change small and focused on a single purpose, so it can be
 committed as one atomic commit rather than sweeping across several parts of
@@ -11,13 +111,6 @@ the codebase.
 When several changes are on the table and one is approved, ask whether the
 approval covers the others before making them - even when they touch the same
 file and are already worked out. Sometimes it does; do not assume either way.
-
-### A redirect puts the workflow on hold
-
-When the user interjects a different task mid-workflow, the original workflow is
-on hold once the interjection is done. Report what was done, say what the paused
-workflow's next step would be, and wait for an explicit go-ahead. "X first" does
-not mean "then carry on".
 
 ### Express intent, not mechanism
 
@@ -73,6 +166,76 @@ complexity, propose removing it rather than tuning it. Removal usually takes
 the scaffolding it required with it: the constraints, the comments and the
 tests that existed only to serve it.
 
+### Control Structures
+
+Use braces for every control structure (if, for, while, etc.), never the
+shorthand syntax:
+
+```typescript
+// ❌ Bad
+if (condition) statement
+
+// ✅ Good
+if (condition) {
+  statement
+}
+```
+
+### Code Comments
+
+- Code should be self-documenting. Reduce the need for comments.
+- Complexity alone does not license a comment. A procedure that is hard to
+  follow needs better names and smaller pieces, not narration bolted on top.
+- Add function documentation (JSDoc, docstrings, etc.) only where that
+  convention already exists in the codebase.
+- **Comment the surprise, not the code.** A comment earns its place only if,
+  without it, a reader would be liable to change the code *incorrectly* — an
+  external API limit, a silent failure mode, a non-obvious ordering
+  requirement, a default that bites. If the comment would still read as true
+  with the code deleted, it is narration; delete it. (Usage/invocation headers
+  on operator-facing CLIs are also fine.)
+- **Design rationale belongs in the commit message and the pull request**, not
+  above every member. The code explains what the system does now; the history
+  explains why it came to be that way. Do not editorialise in source about
+  alternatives considered, what another service does differently, or why an
+  approach was chosen - nor, unless explicitly asked to, that something is
+  temporary, tactical, a quick win or otherwise short-lived (e.g. "goes when
+  X does"): such a comment is noise that outlives the thing it describes.
+- A well-named constant is self-documenting. Prefer `SQS_HARD_BATCH_LIMIT = 10`
+  over a bare `10` with a comment beside it, and do not then comment the
+  constant: a comment that restates its name is narration. Put the meaning in
+  the name, not in a comment above it.
+- Keep machine- or environment-specific config out of comments (or code):
+  local profile names (e.g. an AWS profile), personal file paths, per-developer
+  env values. They vary by machine and mean nothing to the next reader. State
+  the requirement generically ("needs AWS credentials"), not your setup.
+- **Comment density is itself a smell.** A comment above nearly every member
+  means either the names are not carrying their weight or rationale is being
+  narrated. Both are fixed by deleting the comments, not by improving them.
+- **Describe business logic in the tests, not in implementation comments.**
+  Comments in implementation are for *surprise* only, per the rule above. The
+  behaviour itself — the rules, the cases, the worked examples — belongs in the
+  tests that describe it, because a test is executable and cannot go stale
+  silently, whereas a comment restating the same rule is a second copy of the
+  spec that will drift from it unnoticed. Where a rule needs explaining,
+  explain it in the test that pins it, and name the test so the rule reads from
+  the runner's output. A paragraph above a function describing how the logic
+  behaves is a sign the test names are not doing their job.
+
+### Follow the Twelve-Factor App
+
+We follow the [Twelve-Factor App](https://12factor.net/) methodology closely.
+
+Above all, Factor III - Config:
+
+- Use a config value exactly as it was given. Never substitute another form of
+  it, or invent a value for an environment nobody has confirmed (a topic, a
+  prefix, a variable name) - find it in the code, config or a message first,
+  and where it isn't there, ask. A guessed value for another environment ships
+  as fact.
+
+## Testing
+
 ### Use Test Driven Development (TDD)
 
 Code should be delivered using the Test Driven Development approach:
@@ -87,7 +250,7 @@ Code should be delivered using the Test Driven Development approach:
 5. Move to the next test
 6. Suggest refactoring opportunities when appropriate
 
-#### Never test the library's behaviour
+### Never test the library's behaviour
 
 A test must exercise code we wrote. A test whose assertion would still pass
 against an empty project — because the behaviour under test belongs to the
@@ -138,7 +301,7 @@ SDK marshals a request, that the framework routes a path, that the date library
 adds a day, or that the ORM builds valid SQL for a query with no logic of ours
 in it.
 
-#### Write the expected value out
+### Write the expected value out
 
 Write a test's expected value literally - the URL, the string, the number -
 rather than building it with the helper the code under test uses. A test that
@@ -146,7 +309,7 @@ calls `leadAddress(...)` for its expectation agrees with the code by
 construction, and the reader has to run the helper in their head to know what
 is asserted.
 
-#### Prove a new test can fail
+### Prove a new test can fail
 
 Knowing the rule above does not catch a test that cannot fail. After writing
 one, delete the clause it covers — the `.max()`, the refine, the prop, the
@@ -156,7 +319,7 @@ claiming a red/green cycle happened. Where a test counts calls, settle the work
 before asserting rather than putting `waitFor` on the count, which passes the
 moment the count is right and never sees it go wrong.
 
-#### Set a test up where it can be read
+### Set a test up where it can be read
 
 A test reads top to bottom: what it starts from, what happens, what it
 expects. Write the setup out in the test - the actions dispatched, the
@@ -169,7 +332,7 @@ providers a component renders in, an `act()` wrapper, a fixture's
 irrelevant fields. One named after what it builds (`after`, `shown`,
 `restartedIn`) is setup moved out of sight, and goes back in the test.
 
-#### Test each behaviour once, where it is decided
+### Test each behaviour once, where it is decided
 
 A behaviour is tested by the unit that decides it: a reducer's or selector's
 rule in its own tests, a component's rendering in its own. Before adding a
@@ -193,14 +356,14 @@ into that unit's test file. Once it has moved, drop any assertion about
 behaviour a dependency now owns (a toast timing out, a dismiss control) in
 favour of that dependency's own tests.
 
-#### Do not cover a state the system cannot reach
+### Do not cover a state the system cannot reach
 
 Before handling or testing a null or missing case, follow the value back to its
 producer - schemas, ingest, constraints - and, where a datastore is involved,
 count the rows. If nothing can produce it, drop the branch. If old data can,
 fix the data and constrain it rather than coding around it.
 
-#### Use the test setup the codebase already has
+### Use the test setup the codebase already has
 
 TDD is followed using the established test patterns of the codebase — its
 runner, its config, its file naming, its directory layout. Match what is there.
@@ -219,7 +382,7 @@ The same restraint applies to changing an existing setup: do not swap runners,
 add a second one alongside the first, or restructure test layout because a
 different approach would suit the code better. Work within what exists, or ask.
 
-#### Test the real technology, never a mock of it
+### Test the real technology, never a mock of it
 
 Anything that talks to a datastore or external service — Postgres, DynamoDB,
 OpenSearch, S3, a queue — is tested against the actual technology, using
@@ -233,7 +396,7 @@ than driving the client directly from the test. The same applies to the
 deployed shape: prefer exercising the real handler, client, or query over a
 stand-in that merely resembles it.
 
-#### Tests must stand alone
+### Tests must stand alone
 
 Each test sets up everything it asserts on and shares no mutable state with any
 other test. No test may rely on a previous test having written a row, seeded a
@@ -245,7 +408,7 @@ If it passes in the suite but fails alone, it is asserting another test's side
 effects. Where tests share a container or database, give each one its own key,
 row, or namespace rather than reusing an identifier.
 
-#### Do not touch tests outside the work
+### Do not touch tests outside the work
 
 Change a test only when the work you were asked to do requires it: the behaviour
 it covers has changed, or your change breaks it.
@@ -262,13 +425,13 @@ and why, and let the call be made. Unrequested renames pad a diff the reviewer
 needs kept small, and they change the shared vocabulary of the suite without
 anyone having agreed to it. Flag freely; edit narrowly.
 
-#### Loading skeletons get no tests and no stories
+### Loading skeletons get no tests and no stories
 
 A skeleton is a static placeholder with no behaviour of its own. Do not write a
 test for it or a Storybook story of it. Where its fit matters (e.g. it reserves
 room for a heading), check that by looking at the page it stands in for.
 
-#### Find elements by test id, never by their copy
+### Find elements by test id, never by their copy
 
 In UI tests, locate elements with `data-testid` (`getByTestId`,
 `queryByTestId`, `within(scope).getByTestId(...)`). Do not find them by
@@ -289,214 +452,6 @@ edit rather than reaching for its text afterwards. Name the id after the state,
 prefixed by the feature (e.g. `cv-extraction-nothing`). Reach for
 `toHaveTextContent` with a short substring only when a test must distinguish
 *which* of several messages rendered — never as the way to find the element.
-
-### Follow the Twelve-Factor App
-
-We follow the [Twelve-Factor App](https://12factor.net/) methodology closely.
-
-Above all, Factor III - Config:
-
-- Use a config value exactly as it was given. Never substitute another form of
-  it, or invent a value for an environment nobody has confirmed (a topic, a
-  prefix, a variable name) - find it in the code, config or a message first,
-  and where it isn't there, ask. A guessed value for another environment ships
-  as fact.
-
-## AWS
-
-### CLI
-
-Run standard AWS CLI commands as `AWS_PROFILE=profile-name aws ...`, not
-through aws-vault.
-
-### CDK
-
-Run AWS CDK commands through `aws-vault` to pass credentials:
-
-```bash
-aws-vault exec profile-name -- cdk deploy
-```
-
-Replace `profile-name` with the profile name given in the instruction. If no
-profile name is given, ask the user.
-
-#### Deploying a branch to a shared environment
-
-Before deploying a branch anywhere others use, check how far its base is behind
-the trunk. A stale branch does not just add its own change - it reverts every
-commit the trunk has gained, in every package it deploys. Rebase first, then
-deploy.
-
-#### Verifying a deployment
-
-A CDK deploy that reports `UPDATE_COMPLETE` / `CREATE_COMPLETE` (the `✅` line)
-has shipped the code. Do not download or grep the deployed Lambda bundle to
-"confirm" the new code is present — a completed deploy is the confirmation.
-(Provided the artifact was built fresh: always let the build run before
-deploying, or run the package's own `build` before a direct `cdk deploy`.
-Never deploy a stale pre-built bundle; that, not the deploy status, is what
-makes people distrust it.)
-
-To verify a deployment, exercise the deployed behaviour and observe the
-result: invoke the function or publish the triggering event, then check the
-output/logs/traces (e.g. Langfuse).
-
-### Lambda
-
-Use AWS Lambda Powertools for TypeScript (`@aws-lambda-powertools/*`) as the standard toolkit for all Lambda handlers:
-
-- **Logger** (`@aws-lambda-powertools/logger`) — structured JSON logging. Set `serviceName` per handler.
-- **Parameters** (`@aws-lambda-powertools/parameters`) — retrieve secrets and config from Secrets Manager, SSM, etc. Use `getSecret()` for API keys rather than passing them as plaintext environment variables.
-- **Batch** (`@aws-lambda-powertools/batch`) — use `BatchProcessor` with `processPartialResponse` for any Lambda triggered by SQS or DynamoDB Streams. This handles partial batch failures correctly (reports `batchItemFailures`).
-- **Idempotency** (`@aws-lambda-powertools/idempotency`) — use for handlers where at-least-once delivery requires deduplication.
-
-In TypeScript projects, type Lambda handlers and events using `@types/aws-lambda` wherever applicable (e.g. `APIGatewayProxyHandler`, `SQSHandler`, `DynamoDBStreamHandler`, `ScheduledHandler`, `S3Handler`, `EventBridgeHandler`). If the package is not already a dev dependency, recommend adding it (`npm install -D @types/aws-lambda`) before writing the handler rather than hand-rolling types or using `any`.
-
-#### Caching across warm invocations
-
-Lambda containers are reused: anything awaited or constructed in the handler
-body is paid on every invocation, not just cold start. Expensive init —
-SSM parameters, secrets, DB connections, SDK/service clients — must be cached
-at module level so warm invocations skip it. Never call `getParameter` /
-`getSecret` directly in the handler path (Powertools' built-in cache has a
-short default `maxAge` and is not a substitute).
-
-The canonical shape is a module-level promise cache: memoize the in-flight
-promise, validate the result inside it, and reset to `null` on failure so a
-transient error is retried on the next invocation instead of being cached
-forever:
-
-```typescript
-let apiKeyPromise: Promise<string> | null = null;
-
-export function getApiKey(): Promise<string> {
-  if (!apiKeyPromise) {
-    apiKeyPromise = getParameter("/service/api-key", { decrypt: true })
-      .then((value) => {
-        if (!value) {
-          throw new Error("Missing API key");
-        }
-        return value;
-      })
-      .catch((err) => {
-        apiKeyPromise = null;
-        throw err;
-      });
-  }
-  return apiKeyPromise;
-}
-```
-
-A cold-start-only value cache (`if (!cached) { cached = ... }` assigned only
-after a successful await) is an acceptable equivalent inside a handler module —
-don't churn existing code between the two shapes.
-
-Corollary: wire services once per container (module scope, or a memoized
-`getApp()`/factory). An object constructed per invocation defeats any caching
-it does internally — e.g. a service that lazily fetches its encryption key on
-first use re-fetches it every invocation if the handler news it up per event.
-
-The caching is the handler's job, not the collaborator's. A helper, client
-or service takes resolved values — a secret as a `string`, a connection as a
-connection — and knows nothing about how often it is built. The handler
-memoizes the whole object once per container.
-
-```typescript
-// ✅ The class has no opinion about caching.
-export class RevalidateEndpoint {
-  constructor(private readonly baseUrl: string, private readonly secret: string) {}
-}
-
-let endpoint: RevalidateEndpoint | undefined;
-async function getEndpoint(): Promise<RevalidateEndpoint> {
-  if (!endpoint) {
-    const secret = await getSecret(process.env.SECRET_NAME!);
-    endpoint = new RevalidateEndpoint(process.env.BASE_URL!, String(secret));
-  }
-  return endpoint;
-}
-```
-
-A constructor parameter typed `() => Promise<T>` is the tell: a thunk returning
-a promise only makes sense if the caller already knows it is memoized, so the
-class has been built around a caching strategy rather than around what it does.
-Take the `T`.
-
-#### Handler exports in ADOT environments
-
-When a Lambda uses the ADOT (AWS Distro for OpenTelemetry) layer with the
-`aws-lambda` auto-instrumentation, the handler must be exported with
-`module.exports = { handler }`, not `export const handler`. The ADOT layer
-hot-patches `exports.handler` at init via `Object.defineProperty`; esbuild
-compiles `export const handler` to a non-configurable getter, so the patch throws
-`TypeError: Cannot redefine property: handler` and the function fails at init —
-every invocation dead-letters.
-
-Before writing or refactoring a Lambda handler's export, determine whether the
-project runs in an ADOT environment (look for the ADOT layer in CDK, the
-`AWS_LAMBDA_EXEC_WRAPPER=/opt/otel-handler` env var, or `OTEL_*` config). If you
-cannot tell from the code, use AskUserQuestion to ask whether the project uses
-the ADOT layer before choosing the export style. When in doubt, prefer
-`module.exports = { handler }`.
-
-## Jira
-
-Claude has access to Jira via the Jira CLI (`j`). Use it to view, create, update, and search for issues.
-
-### Adding Comments
-
-Use a positional argument for the comment body — there is no `--body` flag:
-
-```bash
-j issue comment add ISSUE-KEY "comment text"
-```
-
-## Bitbucket
-
-Repos hosted on Bitbucket (`origin` pointing at `bitbucket.org` or a Data
-Center host) are managed with the Bitbucket CLI, whose binary is `bkt` —
-installed by the `bitbucket-cli` formula from the `avivsinai/tap`. Use it for
-pull requests, pipelines and repository queries; `gh` will not work against
-these remotes.
-
-```bash
-bkt pr list                 # open PRs in the current repo
-bkt pr list --mine          # your PRs across all repos
-bkt pr view <id>            # description, state, source -> target
-bkt pr create               # source defaults to the current branch
-bkt pipeline list           # Cloud pipelines
-```
-
-Notes:
-
-- There is no `--head` / branch filter on `bkt pr list`. List and grep for the
-  branch name instead.
-- `bkt pr create` defaults the target to the remote's default branch. Where
-  a team integrates into a branch other than the default (e.g. `develop`), pass
-  `--target` explicitly rather than relying on the default.
-- `--json` plus `--jq` is supported on commands that produce structured output.
-
-## Commenting as the user
-
-Never post a comment, reply or review as the user on Jira, Bitbucket, GitHub,
-Slack or any other service without their explicit permission for that specific
-comment. Writing the text is fine and often useful; posting it is not. When a
-comment seems warranted, show the draft and ask - "want me to post this?" - and
-post only on a clear yes. Permission to post one comment does not carry over to
-the next. Editing a pull request's own title or description, transitioning a
-ticket or merging a pull request the user asked to merge are not comments and
-are not covered by this rule.
-
-## Artifacts
-
-Do not publish artifacts unprompted - diagrams, walkthroughs and summaries
-stay in the terminal unless the user asks for a published page. Each publish
-starts a background watch that cannot be declined. Offer a link only where a
-shareable page genuinely helps.
-
-Never link a claude.ai artifact from anything colleagues or other systems
-see - pull requests, commits, Jira, Slack. Inline what the reader needs
-instead.
 
 ## Git
 
@@ -583,7 +538,7 @@ methods, exported types, repository/service functions, config, routes, or
 endpoints exercised only by tests, or by nothing at all. It is deleted, or
 deferred until a real consumer exists.
 
-## Clean Up
+### Cleaning up worktrees
 
 When the user says a feature is finished and asks to clean up:
 
@@ -596,145 +551,192 @@ When the user says a feature is finished and asks to clean up:
   it has no uncommitted changes and nothing unpushed, and surface anything
   unmerged to the user rather than discarding it.
 
-## Memory
+## Tools
 
-Projects are worked in git worktrees, and per-project memory is keyed by the
-working directory — so a memory written in one worktree is invisible from every
-other and dies with it. Durable guidance belongs in a CLAUDE.md, not memory;
-memory is for facts that are genuinely local and perishable. Hoisting out of
-memory is a move, not a copy: delete the file and its `MEMORY.md` line.
+### AWS
 
-The same split governs skills and any other repo-tracked instruction file: they
-state a requirement generically - the env var a CLI reads, "the operator's
-record" - never how this machine meets it. Which vault or MCP, which credential
-wrapper, where the operator keeps their notes: that is machine config and goes
-in project memory, as it does for code comments.
+#### CLI
 
-The same goes for the operator's working notes themselves. A skill never cites
-them - no "Round 4 Batch B6", no figures that only make sense inside a note. The
-reader of the skill does not have that context. State the kind of decision and
-let the register hold the ruling.
+Run standard AWS CLI commands as `AWS_PROFILE=profile-name aws ...`, not
+through aws-vault.
 
-Do not edit any CLAUDE.md as a side effect of other work. If an edit seems
-warranted, propose what and why first and wait for approval.
+#### CDK
 
-## Control Structures
+Run AWS CDK commands through `aws-vault` to pass credentials:
 
-Use braces for every control structure (if, for, while, etc.), never the
-shorthand syntax:
+```bash
+aws-vault exec profile-name -- cdk deploy
+```
+
+Replace `profile-name` with the profile name given in the instruction. If no
+profile name is given, ask the user.
+
+#### Deploying a branch to a shared environment
+
+Before deploying a branch anywhere others use, check how far its base is behind
+the trunk. A stale branch does not just add its own change - it reverts every
+commit the trunk has gained, in every package it deploys. Rebase first, then
+deploy.
+
+#### Verifying a deployment
+
+A CDK deploy that reports `UPDATE_COMPLETE` / `CREATE_COMPLETE` (the `✅` line)
+has shipped the code. Do not download or grep the deployed Lambda bundle to
+"confirm" the new code is present — a completed deploy is the confirmation.
+(Provided the artifact was built fresh: always let the build run before
+deploying, or run the package's own `build` before a direct `cdk deploy`.
+Never deploy a stale pre-built bundle; that, not the deploy status, is what
+makes people distrust it.)
+
+To verify a deployment, exercise the deployed behaviour and observe the
+result: invoke the function or publish the triggering event, then check the
+output/logs/traces (e.g. Langfuse).
+
+#### Lambda
+
+Use AWS Lambda Powertools for TypeScript (`@aws-lambda-powertools/*`) as the standard toolkit for all Lambda handlers:
+
+- **Logger** (`@aws-lambda-powertools/logger`) — structured JSON logging. Set `serviceName` per handler.
+- **Parameters** (`@aws-lambda-powertools/parameters`) — retrieve secrets and config from Secrets Manager, SSM, etc. Use `getSecret()` for API keys rather than passing them as plaintext environment variables.
+- **Batch** (`@aws-lambda-powertools/batch`) — use `BatchProcessor` with `processPartialResponse` for any Lambda triggered by SQS or DynamoDB Streams. This handles partial batch failures correctly (reports `batchItemFailures`).
+- **Idempotency** (`@aws-lambda-powertools/idempotency`) — use for handlers where at-least-once delivery requires deduplication.
+
+In TypeScript projects, type Lambda handlers and events using `@types/aws-lambda` wherever applicable (e.g. `APIGatewayProxyHandler`, `SQSHandler`, `DynamoDBStreamHandler`, `ScheduledHandler`, `S3Handler`, `EventBridgeHandler`). If the package is not already a dev dependency, recommend adding it (`npm install -D @types/aws-lambda`) before writing the handler rather than hand-rolling types or using `any`.
+
+##### Caching across warm invocations
+
+Lambda containers are reused: anything awaited or constructed in the handler
+body is paid on every invocation, not just cold start. Expensive init —
+SSM parameters, secrets, DB connections, SDK/service clients — must be cached
+at module level so warm invocations skip it. Never call `getParameter` /
+`getSecret` directly in the handler path (Powertools' built-in cache has a
+short default `maxAge` and is not a substitute).
+
+The canonical shape is a module-level promise cache: memoize the in-flight
+promise, validate the result inside it, and reset to `null` on failure so a
+transient error is retried on the next invocation instead of being cached
+forever:
 
 ```typescript
-// ❌ Bad
-if (condition) statement
+let apiKeyPromise: Promise<string> | null = null;
 
-// ✅ Good
-if (condition) {
-  statement
+export function getApiKey(): Promise<string> {
+  if (!apiKeyPromise) {
+    apiKeyPromise = getParameter("/service/api-key", { decrypt: true })
+      .then((value) => {
+        if (!value) {
+          throw new Error("Missing API key");
+        }
+        return value;
+      })
+      .catch((err) => {
+        apiKeyPromise = null;
+        throw err;
+      });
+  }
+  return apiKeyPromise;
 }
 ```
 
-## Code Comments
+A cold-start-only value cache (`if (!cached) { cached = ... }` assigned only
+after a successful await) is an acceptable equivalent inside a handler module —
+don't churn existing code between the two shapes.
 
-- Code should be self-documenting. Reduce the need for comments.
-- Complexity alone does not license a comment. A procedure that is hard to
-  follow needs better names and smaller pieces, not narration bolted on top.
-- Add function documentation (JSDoc, docstrings, etc.) only where that
-  convention already exists in the codebase.
-- **Comment the surprise, not the code.** A comment earns its place only if,
-  without it, a reader would be liable to change the code *incorrectly* — an
-  external API limit, a silent failure mode, a non-obvious ordering
-  requirement, a default that bites. If the comment would still read as true
-  with the code deleted, it is narration; delete it. (Usage/invocation headers
-  on operator-facing CLIs are also fine.)
-- **Design rationale belongs in the commit message and the pull request**, not
-  above every member. The code explains what the system does now; the history
-  explains why it came to be that way. Do not editorialise in source about
-  alternatives considered, what another service does differently, or why an
-  approach was chosen - nor, unless explicitly asked to, that something is
-  temporary, tactical, a quick win or otherwise short-lived (e.g. "goes when
-  X does"): such a comment is noise that outlives the thing it describes.
-- A well-named constant is self-documenting. Prefer `SQS_HARD_BATCH_LIMIT = 10`
-  over a bare `10` with a comment beside it, and do not then comment the
-  constant: a comment that restates its name is narration. Put the meaning in
-  the name, not in a comment above it.
-- Keep machine- or environment-specific config out of comments (or code):
-  local profile names (e.g. an AWS profile), personal file paths, per-developer
-  env values. They vary by machine and mean nothing to the next reader. State
-  the requirement generically ("needs AWS credentials"), not your setup.
-- **Comment density is itself a smell.** A comment above nearly every member
-  means either the names are not carrying their weight or rationale is being
-  narrated. Both are fixed by deleting the comments, not by improving them.
-- **Describe business logic in the tests, not in implementation comments.**
-  Comments in implementation are for *surprise* only, per the rule above. The
-  behaviour itself — the rules, the cases, the worked examples — belongs in the
-  tests that describe it, because a test is executable and cannot go stale
-  silently, whereas a comment restating the same rule is a second copy of the
-  spec that will drift from it unnoticed. Where a rule needs explaining,
-  explain it in the test that pins it, and name the test so the rule reads from
-  the runner's output. A paragraph above a function describing how the logic
-  behaves is a sign the test names are not doing their job.
+Corollary: wire services once per container (module scope, or a memoized
+`getApp()`/factory). An object constructed per invocation defeats any caching
+it does internally — e.g. a service that lazily fetches its encryption key on
+first use re-fetches it every invocation if the handler news it up per event.
 
-## Describe what is, not the null
+The caching is the handler's job, not the collaborator's. A helper, client
+or service takes resolved values — a secret as a `string`, a connection as a
+connection — and knows nothing about how often it is built. The handler
+memoizes the whole object once per container.
 
-When reversing one of your own earlier decisions in an unmerged document,
-write the thing as it now is. Do not leave "X is not a component" or "there
-is no X", or a rejected-alternative bullet for an idea only your own draft
-ever proposed - a reader who never saw the draft is being told not to think
-something they never thought.
+```typescript
+// ✅ The class has no opinion about caching.
+export class RevalidateEndpoint {
+  constructor(private readonly baseUrl: string, private readonly secret: string) {}
+}
 
-## References
+let endpoint: RevalidateEndpoint | undefined;
+async function getEndpoint(): Promise<RevalidateEndpoint> {
+  if (!endpoint) {
+    const secret = await getSecret(process.env.SECRET_NAME!);
+    endpoint = new RevalidateEndpoint(process.env.BASE_URL!, String(secret));
+  }
+  return endpoint;
+}
+```
 
-Say what a reference means in words, so the reader never has to follow it to
-understand you. A reference is any identifier that stands for something: a
-ticket key, a pull request number, a task or requirement code, a comment or
-finding number.
+A constructor parameter typed `() => Promise<T>` is the tell: a thunk returning
+a promise only makes sense if the caller already knows it is memoized, so the
+class has been built around a caching strategy rather than around what it does.
+Take the `T`.
 
-- **In chat**, gloss every identifier where it is used: "#49 (Dan's Arete
-  ingress PR)", "T019 (build the pane frame)". Number your own lists only
-  where the numbers cannot be mistaken for one of these.
-- **In pull request descriptions, commit messages and code**, write the context
-  out in words. A ticket key appears only where a client's convention puts it,
-  such as the front of a pull request title or commit subject.
+##### Handler exports in ADOT environments
 
-## Answering
+When a Lambda uses the ADOT (AWS Distro for OpenTelemetry) layer with the
+`aws-lambda` auto-instrumentation, the handler must be exported with
+`module.exports = { handler }`, not `export const handler`. The ADOT layer
+hot-patches `exports.handler` at init via `Object.defineProperty`; esbuild
+compiles `export const handler` to a non-configurable getter, so the patch throws
+`TypeError: Cannot redefine property: handler` and the function fails at init —
+every invocation dead-letters.
 
-Answer the question that was asked, then stop. A yes/no question gets yes or no
-first. Anything else the investigation turned up goes in a line and waits to
-be asked about - it does not replace the answer.
+Before writing or refactoring a Lambda handler's export, determine whether the
+project runs in an ADOT environment (look for the ADOT layer in CDK, the
+`AWS_LAMBDA_EXEC_WRAPPER=/opt/otel-handler` env var, or `OTEL_*` config). If you
+cannot tell from the code, use AskUserQuestion to ask whether the project uses
+the ADOT layer before choosing the export style. When in doubt, prefer
+`module.exports = { handler }`.
 
-Say how each finding was obtained when you report it: read directly, inferred
-from other data, or matched by a proxy. Do not call a proxy a measurement, and
-do not describe what a system did unless you read its log. Name what the
-method cannot see.
+### Jira
 
-When work runs through skills, say which skill and step produced each result as
-you report it, and say plainly when a step was done outside any skill or a
-skill step was skipped.
+Claude has access to Jira via the Jira CLI (`j`). Use it to view, create, update, and search for issues.
 
-## Banned Phrases
+Use a positional argument for the comment body — there is no `--body` flag:
 
-Never use the following phrases in responses, code comments, commit messages, or
-any other written output:
+```bash
+j issue comment add ISSUE-KEY "comment text"
+```
 
-- "you're absolutely right"
-- "load bearing"
-- "wrinkles"
-- "worth knowing" (and "two things worth knowing" etc.) - just state the thing
+### Bitbucket
 
-## Node.js Package Managers
+Repos hosted on Bitbucket (`origin` pointing at `bitbucket.org` or a Data
+Center host) are managed with the Bitbucket CLI, whose binary is `bkt` —
+installed by the `bitbucket-cli` formula from the `avivsinai/tap`. Use it for
+pull requests, pipelines and repository queries; `gh` will not work against
+these remotes.
+
+```bash
+bkt pr list                 # open PRs in the current repo
+bkt pr list --mine          # your PRs across all repos
+bkt pr view <id>            # description, state, source -> target
+bkt pr create               # source defaults to the current branch
+bkt pipeline list           # Cloud pipelines
+```
+
+Notes:
+
+- There is no `--head` / branch filter on `bkt pr list`. List and grep for the
+  branch name instead.
+- `bkt pr create` defaults the target to the remote's default branch. Where
+  a team integrates into a branch other than the default (e.g. `develop`), pass
+  `--target` explicitly rather than relying on the default.
+- `--json` plus `--jq` is supported on commands that produce structured output.
+
+### Node.js Package Managers
 
 If tools like `yarn` or `pnpm` are not available in PATH:
 1. Check `package.json` for a `packageManager` field
 2. If present, use `corepack enable` to activate the specified package manager
 3. Then run the required package manager commands
 
-### Monorepo Workspaces
-
 In a monorepo, use the package manager's workspace flag to run commands in the context of a specific package. Never hack together paths to binaries in `node_modules/.bin/`.
 
 This ensures the command runs with the correct working directory, PATH, and dependency resolution for that package.
 
-## Shell
+### Shell
 
 - Run commands from the repo root using relative or absolute paths - tests,
   builds, linting, formatting, package managers and git alike - rather than
@@ -742,13 +744,11 @@ This ensures the command runs with the correct working directory, PATH, and depe
 - Use `cd` only to get back to the repo root, or as a last resort when a tool
   genuinely requires a specific directory.
 
-## PDFs
+### PDFs
 
 To read, render, or extract content from PDFs, use the poppler CLI. It is
 available on `PATH` as a containerised tool (a `docker run` wrapper) — do not
 install poppler via Homebrew or `apt`.
-
-## Revision and Studying
 
 ### Mochi Cards
 
