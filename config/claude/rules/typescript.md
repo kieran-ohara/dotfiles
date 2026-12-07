@@ -19,3 +19,12 @@ paths:
   all where a parameter is optional (avoids `undefined` in calls) or the
   signature is likely to grow. Positional arguments suit only a simple
   function with a small, fixed number of required parameters.
+
+## Lambda Powertools
+
+Use AWS Lambda Powertools for TypeScript (`@aws-lambda-powertools/*`) as the standard toolkit for all Lambda handlers:
+
+- **Logger** (`@aws-lambda-powertools/logger`) — structured JSON logging. Set `serviceName` per handler.
+- **Parameters** (`@aws-lambda-powertools/parameters`) — retrieve secrets and config from Secrets Manager, SSM, etc. Use `getSecret()` for API keys rather than passing them as plaintext environment variables.
+- **Batch** (`@aws-lambda-powertools/batch`) — use `BatchProcessor` with `processPartialResponse` for any Lambda triggered by SQS or DynamoDB Streams. This handles partial batch failures correctly (reports `batchItemFailures`).
+- **Idempotency** (`@aws-lambda-powertools/idempotency`) — use for handlers where at-least-once delivery requires deduplication.
