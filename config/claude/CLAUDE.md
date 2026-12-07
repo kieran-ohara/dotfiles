@@ -65,13 +65,14 @@ warranted, propose what and why first and wait for approval.
 
 ## Writing
 
-### Writing skills
+### State the requirement, not the setup
 
-Skills and any other repo-tracked instruction file state a requirement
-generically - the env var a CLI reads, "the operator's record" - never how
-this machine meets it. Which vault or MCP, which credential wrapper, where the
-operator keeps their notes: that is machine config and goes in project memory,
-as it does for code comments.
+Anything repo-tracked - code, comments, skills, docs - states a requirement
+generically: the env var a CLI reads, "needs AWS credentials", "the
+operator's record". How this machine meets it - local profile names, personal
+file paths, per-developer env values, which vault or MCP, which credential
+wrapper, where the operator keeps their notes - varies by machine and means
+nothing to the next reader, so it goes in project memory.
 
 The same goes for the operator's working notes themselves. A skill never cites
 them - no "Round 4 Batch B6", no figures that only make sense inside a note. The
@@ -211,10 +212,6 @@ if (condition) {
   over a bare `10` with a comment beside it, and do not then comment the
   constant: a comment that restates its name is narration. Put the meaning in
   the name, not in a comment above it.
-- Keep machine- or environment-specific config out of comments (or code):
-  local profile names (e.g. an AWS profile), personal file paths, per-developer
-  env values. They vary by machine and mean nothing to the next reader. State
-  the requirement generically ("needs AWS credentials"), not your setup.
 - **Comment density is itself a smell.** A comment above nearly every member
   means either the names are not carrying their weight or rationale is being
   narrated. Both are fixed by deleting the comments, not by improving them.
