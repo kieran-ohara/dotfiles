@@ -60,7 +60,7 @@
       "mcp__plugin_figma_figma__get_screenshot"
     ]
   },
-  "model": "fable",
+  "model": "opus",
   "disabledMcpjsonServers": [
     "awsiac",
     "awspricing"
