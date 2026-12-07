@@ -141,13 +141,13 @@ When cleaning up a finished feature:
 
 - If the feature was built as a stack, clean it up with
   `gh stack sync --prune`, run from a branch in the stack (not the trunk)
-  while the local stack tracking still exists, before the tracking is lost.
+  while the local stack tracking still exists.
 - If the tracking is already gone (`gh stack view --json` reports "not part
   of a stack"), `sync --prune` has nothing to operate on. Fall back to:
   confirm each PR is `MERGED` (`gh pr list --head <branch> --state all`),
-  then `git branch -D <branch>`. Force-delete (`-D`) is needed because squash-merged
-  branches are not ancestors of the trunk, so `git branch -d`'s merged-check
-  refuses them.
+  then `git branch -D <branch>`. Force-delete (`-D`) is needed because
+  squash-merged branches are not ancestors of the trunk, so
+  `git branch -d`'s merged-check refuses them.
 - Remote branches are usually auto-deleted on merge; confirm with
   `git ls-remote --heads origin '<pattern>'` before assuming they linger.
 
