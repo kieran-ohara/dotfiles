@@ -45,6 +45,19 @@ and token names are the plan's, read from the frames. And a spec describes
 its own slice only - it does not name, hand off to, or caveat around the work
 that follows it.
 
+A spec's Input never mentions the design, even when the request did ("per the
+Figma designs"). The implementation always covers the design, so the spec's
+opening does not point at it.
+
+Copy is the spec's only where the request or a design supplies it. Where
+designs are still to come, the spec says what a message tells the reader, not
+its words.
+
+A spec states each behaviour once, in the acceptance scenario that tests it.
+A story's narrative says who wants what and why; a functional requirement
+carries only a rule no single scenario holds. No scenario asserts an absence -
+what does not appear, or what stays unchanged.
+
 Nor does it describe the system as it stands today - the dialog as it is now,
 "exactly as it does today". Existing behaviour carries on unless the request
 says otherwise, so a spec does not restate it, either as a comparison or as a
@@ -67,6 +80,10 @@ numbering, its lifecycle, its `/speckit-*` commands. A brief written for
 another agent, a scratch document, a throwaway note: those go somewhere
 temporary, and where exactly does not matter. Putting them under `specs/`
 makes them look like a feature that was specified.
+
+When work goes through spec-kit, what goes in is the behaviour settled in
+conversation. Technical design belongs to `/speckit-plan`; do not draft one
+ahead of the spec.
 
 ### A task list's phases are the stack
 

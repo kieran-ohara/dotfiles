@@ -8,6 +8,7 @@ daemon-*
 daemon.*
 daemon/
 debug
+feedback
 file-history
 gh-pr-status-cache.json
 history.jsonl

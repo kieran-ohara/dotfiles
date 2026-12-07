@@ -17,6 +17,9 @@
     ~/.config/1Password: config/1Password
     ~/.config/karabiner: config/karabiner
     ~/.config/skhd: config/skhd
+    ~/Library/LaunchAgents/com.koekeishiya.skhd.plist:
+      path: os/macos/com.koekeishiya.skhd.plist
+      force: true
     ~/Library/LaunchAgents/me.kieranbamforth.1mcp.plist: os/macos/me.kieranbamforth.1mcp.plist
     ~/src/arden/.mise.toml: client/arden/.mise.toml
     ~/src/irkb/.mise.toml: client/irkb/.mise.toml
@@ -28,7 +31,11 @@
     - [/opt/homebrew/bin/mise install]
     - [/opt/homebrew/bin/envsubst '$HOME' < ./config/claude-desktop/claude_desktop_config.json.tmpl > "$HOME/Library/Application Support/Claude/claude_desktop_config.json", Generating Claude Desktop config]
     - [launchctl load ~/Library/LaunchAgents/me.kieranbamforth.1mcp.plist]
-    - [test -f ~/Library/LaunchAgents/com.koekeishiya.skhd.plist || /opt/homebrew/bin/skhd --install-service]
+    - command: >-
+        launchctl bootout gui/$(id -u)/com.koekeishiya.skhd 2>/dev/null;
+        launchctl bootstrap gui/$(id -u)
+        ~/Library/LaunchAgents/com.koekeishiya.skhd.plist
+      description: Loading skhd
     - [./os/macos/preferences.sh]
     - [./os/macos/startup-items.sh]
     - [./local/share/scripts/build-completions]
