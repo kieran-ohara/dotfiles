@@ -26,9 +26,15 @@ behaviour (e.g. "the breakpoint at which the pane stops replacing the list")
 and say which side a tablet falls on. Pixels are decided in the plan against
 the stylesheet's existing breakpoints.
 
-More generally: a spec carries behaviour - order, presence, copy, placement
-by device. Shape, colour, spacing, component boundaries
-and token names are the plan's, read from the frames. And a spec describes
+### What a spec carries
+
+When work goes through spec-kit, what goes in is the behaviour settled in
+conversation. Technical design belongs to `/speckit-plan`; do not draft one
+ahead of the spec.
+
+A spec carries behaviour - order, presence, copy, placement by device. Shape,
+colour, spacing, component boundaries and token names are the plan's, read
+from the frames. And a spec describes
 its own slice only - it does not name, hand off to, or caveat around the work
 that follows it.
 
@@ -56,27 +62,10 @@ A user story is something the product's user experiences. Maintaining the
 product by a reviewed code change - adding an entry to a list, tuning a
 threshold - is how a requirement is met, not a story of its own.
 
-### `specs/` belongs to spec-kit
-
-The `specs/` tree holds spec-kit's own artefacts and nothing else - its
-numbering, its lifecycle, its `/speckit-*` commands. A brief written for
-another agent, a scratch document, a throwaway note: those go somewhere
-temporary, and where exactly does not matter. Putting them under `specs/`
-makes them look like a feature that was specified.
-
-When work goes through spec-kit, what goes in is the behaviour settled in
-conversation. Technical design belongs to `/speckit-plan`; do not draft one
-ahead of the spec.
-
-### A task list's phases are the stack
+### What a plan carries
 
 The plan describes the design and the constraints on order, never slices,
-pull requests or stacks; splitting the work is the task list's job. Each
-phase of `tasks.md` becomes one pull request in a `gh stack`: phase 1 is the
-bottom, the last phase is the top, and the stack lands back-to-back. Build
-order, stack position and merge order are one number, not two sequences to
-reconcile. Do not infer an ordering rule from a past stack's merge
-timestamps.
+pull requests or stacks; splitting the work is the task list's job.
 
 A plan carries no Technical Context section: language, dependencies, storage
 and test setup are in the repo's CLAUDE.md and the code. A constraint that
@@ -85,6 +74,23 @@ shapes a decision goes in that decision's research entry.
 A quickstart carries no test commands and no steps. Write one only when
 seeing a slice work needs something the acceptance scenarios do not say;
 otherwise there is none.
+
+### A task list's phases are the stack
+
+Each
+phase of `tasks.md` becomes one pull request in a `gh stack`: phase 1 is the
+bottom, the last phase is the top, and the stack lands back-to-back. Build
+order, stack position and merge order are one number, not two sequences to
+reconcile. Do not infer an ordering rule from a past stack's merge
+timestamps.
+
+### `specs/` belongs to spec-kit
+
+The `specs/` tree holds spec-kit's own artefacts and nothing else - its
+numbering, its lifecycle, its `/speckit-*` commands. A brief written for
+another agent, a scratch document, a throwaway note: those go somewhere
+temporary, and where exactly does not matter. Putting them under `specs/`
+makes them look like a feature that was specified.
 
 ### Reviewing spec-driven work
 
