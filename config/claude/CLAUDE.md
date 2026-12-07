@@ -400,6 +400,11 @@ We follow the [Twelve-Factor App](https://12factor.net/) methodology closely.
 - Never commit secrets, credentials, or environment-specific config to version control
 - Use `.env` files locally (gitignored) and environment variables in production
 - Configuration should vary between deployments (dev, staging, prod) without code changes
+- Use a config value exactly as it was given. Never substitute another form of
+  it, or invent a value for an environment nobody has confirmed (a topic, a
+  prefix, a variable name) - find it in the code, config or a message first,
+  and where it isn't there, ask. A guessed value for another environment ships
+  as fact.
 
 ## AWS
 
