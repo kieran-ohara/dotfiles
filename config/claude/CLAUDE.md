@@ -79,6 +79,10 @@ ordering — build order, stack position and merge order are the same number.
 Never present "build order" and "merge order" as two sequences to reconcile,
 and do not infer an ordering rule from a past stack's merge timestamps.
 
+GitHub refuses auto-merge on a stacked pull request. Asked to auto-merge a
+stack, wait for its checks to pass, then land it with `gh stack merge --yes`
+and the requested method.
+
 A plan carries no Technical Context section: language, dependencies, storage
 and test setup are in the repo's CLAUDE.md and the code. A constraint that
 shapes a decision goes in that decision's research entry.
