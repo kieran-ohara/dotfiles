@@ -163,11 +163,7 @@ where there is one, and in the pull request description otherwise. This is the
 shape the diff cannot show, so it belongs in the description even though the
 file list does not.
 
-## AI Applications
-
-### Testing & Evaluation
-
-#### Single-Step Evals
+## Single-step evals
 
 Test one LLM call at a time, not a full agent pipeline end-to-end: a failure
 points directly to the broken component, and a test costs 1 LLM call against
