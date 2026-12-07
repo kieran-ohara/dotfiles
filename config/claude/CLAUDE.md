@@ -7,6 +7,12 @@ on hold once the interjection is done. Report what was done, say what the paused
 workflow's next step would be, and wait for an explicit go-ahead. "X first" does
 not mean "then carry on".
 
+### One approval covers one change
+
+When several changes are on the table and one is approved, ask whether the
+approval covers the others before making them - even when they touch the same
+file and are already worked out. Sometimes it does; do not assume either way.
+
 ### Answering
 
 Answer the question that was asked, then stop. A yes/no question gets yes or no
@@ -52,21 +58,25 @@ other and dies with it. Durable guidance belongs in a CLAUDE.md, not memory;
 memory is for facts that are genuinely local and perishable. Hoisting out of
 memory is a move, not a copy: delete the file and its `MEMORY.md` line.
 
-The same split governs skills and any other repo-tracked instruction file: they
-state a requirement generically - the env var a CLI reads, "the operator's
-record" - never how this machine meets it. Which vault or MCP, which credential
-wrapper, where the operator keeps their notes: that is machine config and goes
-in project memory, as it does for code comments.
-
-The same goes for the operator's working notes themselves. A skill never cites
-them - no "Round 4 Batch B6", no figures that only make sense inside a note. The
-reader of the skill does not have that context. State the kind of decision and
-let the register hold the ruling.
+### Editing a CLAUDE.md
 
 Do not edit any CLAUDE.md as a side effect of other work. If an edit seems
 warranted, propose what and why first and wait for approval.
 
 ## Writing
+
+### Writing skills
+
+Skills and any other repo-tracked instruction file state a requirement
+generically - the env var a CLI reads, "the operator's record" - never how
+this machine meets it. Which vault or MCP, which credential wrapper, where the
+operator keeps their notes: that is machine config and goes in project memory,
+as it does for code comments.
+
+The same goes for the operator's working notes themselves. A skill never cites
+them - no "Round 4 Batch B6", no figures that only make sense inside a note. The
+reader of the skill does not have that context. State the kind of decision and
+let the register hold the ruling.
 
 ### References
 
@@ -107,10 +117,6 @@ something they never thought.
 Keep each change small and focused on a single purpose, so it can be
 committed as one atomic commit rather than sweeping across several parts of
 the codebase.
-
-When several changes are on the table and one is approved, ask whether the
-approval covers the others before making them - even when they touch the same
-file and are already worked out. Sometimes it does; do not assume either way.
 
 ### Express intent, not mechanism
 
