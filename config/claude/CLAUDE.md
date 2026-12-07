@@ -251,6 +251,19 @@ claiming a red/green cycle happened. Where a test counts calls, settle the work
 before asserting rather than putting `waitFor` on the count, which passes the
 moment the count is right and never sees it go wrong.
 
+#### Set a test up where it can be read
+
+A test reads top to bottom: what it starts from, what happens, what it
+expects. Write the setup out in the test - the actions dispatched, the
+leads served, the props passed - rather than folding it into helpers
+defined elsewhere in the file, so a reader understands the test without
+looking anything up. Match how the file's existing tests are written.
+
+A helper earns its place only by hiding noise no test is about: the
+providers a component renders in, an `act()` wrapper, a fixture's
+irrelevant fields. One named after what it builds (`after`, `shown`,
+`restartedIn`) is setup moved out of sight, and goes back in the test.
+
 #### Use the test setup the codebase already has
 
 TDD is followed using the **established test patterns of the codebase** — its
