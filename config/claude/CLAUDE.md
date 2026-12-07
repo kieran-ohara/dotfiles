@@ -2,8 +2,6 @@
 
 ## Development Principles
 
-These principles MUST be followed at all times.
-
 ### Build one feature at a time.
 
 Keep each change small and focused on a single purpose, so it can be
@@ -25,7 +23,7 @@ not mean "then carry on".
 
 Build the named thing the domain or the specification calls for — a service, a
 repository, the port that already exists — and let helpers fall out of it as
-private detail. Do NOT scatter free-floating pure functions named after their
+private detail. Do not scatter free-floating pure functions named after their
 mechanism (`compileX`, `toY`, `buildZ`) and then wire them together only in a
 test.
 
@@ -38,7 +36,7 @@ about what the code is for.
 Before writing a helper:
 
 - Find the seam the specification or the existing ports already name, and
-  implement **that** rather than inventing something beside it.
+  implement that rather than inventing something beside it.
 - Name methods for what a caller does, not for what the code does internally.
 - Keep third-party client APIs (SDKs, query DSLs, ORMs) behind that seam, so
   nothing outside it is shaped by the library.
@@ -75,20 +73,6 @@ complexity, propose removing it rather than tuning it. Removal usually takes
 the scaffolding it required with it: the constraints, the comments and the
 tests that existed only to serve it.
 
-### Let the stylesheet do layout
-
-Before adding code for a presentation concern — truncating, aligning, fitting,
-sizing — read what the stylesheet already does. Alignment, one-line clipping
-and digit width are CSS's job (`tabular-nums`, `truncate`, `min-w-0`), and code
-layered on top of them re-decides at a width the stylesheet was never asked
-about. When rendered output contradicts the source, compile the rule and check
-it before editing code.
-
-A component carries no outer margin - it does not know where it is placed.
-The container that places it owns the space between its children (`gap`, a
-grid's row gap) and any rule drawn between them, as its own padding and
-border.
-
 ### Use Test Driven Development (TDD)
 
 Code should be delivered using the Test Driven Development approach:
@@ -96,7 +80,7 @@ Code should be delivered using the Test Driven Development approach:
 0. Before writing a test, consider its utility: what real behaviour does it
    verify? If the only thing left under test is trivial orchestration, skip
    the test.
-1. Write ONE single failing test first
+1. Write one failing test first
 2. Run the test to confirm it fails
 3. Implement minimal code to make that test pass
 4. Run the test to confirm it passes
@@ -105,12 +89,12 @@ Code should be delivered using the Test Driven Development approach:
 
 #### Never test the library's behaviour
 
-A test must exercise code **we** wrote. A test whose assertion would still pass
+A test must exercise code we wrote. A test whose assertion would still pass
 against an empty project — because the behaviour under test belongs to the
 library, not to us — verifies the library's own test suite and costs a reviewer
 time to read. Delete it rather than write it.
 
-**Zod schemas are the most common offender**, because a schema is a declaration
+Zod schemas are the most common offender, because a schema is a declaration
 with no logic in it: there is no branch to cover and no function to call. Asking
 "does `z.string()` reject a number?" is asking whether Zod works.
 
@@ -144,9 +128,9 @@ that nothing else does?* If there is no answer, do not write it.
 
 Where a schema's real behaviour matters, test it where the behaviour is:
 
-- What the **model** produces against it — a live extraction test asserting the
+- What the model produces against it — a live extraction test asserting the
   shape that came back.
-- What the **projection or consumer** does with it — assert the output of the
+- What the projection or consumer does with it — assert the output of the
   code that reads the parsed value.
 
 The same rule covers every dependency, not just Zod: do not test that the AWS
@@ -218,10 +202,10 @@ fix the data and constrain it rather than coding around it.
 
 #### Use the test setup the codebase already has
 
-TDD is followed using the **established test patterns of the codebase** — its
+TDD is followed using the established test patterns of the codebase — its
 runner, its config, its file naming, its directory layout. Match what is there.
 
-Do NOT introduce test infrastructure into a codebase that has none. If a repo or
+Do not introduce test infrastructure into a codebase that has none. If a repo or
 package has no test runner, no test files, or only a placeholder script (e.g.
 `"test": "echo \"Error: no test specified\" && exit 1"`), that is not an
 invitation to add one. Stop and say so: state that the code is untestable as it
@@ -238,13 +222,13 @@ different approach would suit the code better. Work within what exists, or ask.
 #### Test the real technology, never a mock of it
 
 Anything that talks to a datastore or external service — Postgres, DynamoDB,
-OpenSearch, S3, a queue — is tested against **the actual technology**, using
-testcontainers or an equivalent local instance. Do NOT mock the repository and
+OpenSearch, S3, a queue — is tested against the actual technology, using
+testcontainers or an equivalent local instance. Do not mock the repository and
 assert that a `jest.fn()` received the right arguments. That proves the caller's
 arguments and nothing else: a malformed query, an invalid update expression
 or a schema mismatch passes every mocked test and fails every real call.
 
-Exercise the named service **through the API its callers will use**, rather
+Exercise the named service through the API its callers will use, rather
 than driving the client directly from the test. The same applies to the
 deployed shape: prefer exercising the real handler, client, or query over a
 stand-in that merely resembles it.
@@ -287,7 +271,7 @@ room for a heading), check that by looking at the page it stands in for.
 #### Find elements by test id, never by their copy
 
 In UI tests, locate elements with `data-testid` (`getByTestId`,
-`queryByTestId`, `within(scope).getByTestId(...)`). Do **not** find them by
+`queryByTestId`, `within(scope).getByTestId(...)`). Do not find them by
 matching rendered prose — `getByText` / `queryByText` / `findByText` against a
 sentence the component displays.
 
@@ -310,12 +294,8 @@ prefixed by the feature (e.g. `cv-extraction-nothing`). Reach for
 
 We follow the [Twelve-Factor App](https://12factor.net/) methodology closely.
 
-**Especially important: Factor III - Config**
+Above all, Factor III - Config:
 
-- Store configuration in environment variables, never in code, so it varies
-  between deployments (dev, staging, prod) without code changes: `.env` files
-  locally (gitignored), environment variables in production
-- Never commit secrets, credentials, or environment-specific config to version control
 - Use a config value exactly as it was given. Never substitute another form of
   it, or invent a value for an environment nobody has confirmed (a topic, a
   prefix, a variable name) - find it in the code, config or a message first,
@@ -326,34 +306,15 @@ We follow the [Twelve-Factor App](https://12factor.net/) methodology closely.
 
 ### CLI
 
-Standard AWS CLI commands should be executed directly with AWS_PROFILE environment variable.
-**DO NOT use aws-vault for standard AWS CLI commands.**
-
-#### Usage Examples
-
-```bash
-# List buckets
-AWS_PROFILE=profile-name aws s3 ls
-
-# Delete a bucket
-AWS_PROFILE=profile-name aws s3 rb bucket-name
-```
+Run standard AWS CLI commands as `AWS_PROFILE=profile-name aws ...`, not
+through aws-vault.
 
 ### CDK
 
-AWS CDK commands **MUST** be executed using `aws-vault` to pass credentials.
-
-#### Usage Examples
+Run AWS CDK commands through `aws-vault` to pass credentials:
 
 ```bash
-# Deploy a CDK stack
 aws-vault exec profile-name -- cdk deploy
-# Synthesize CloudFormation templates
-aws-vault exec profile-name -- cdk synth
-# Destroy a stack
-aws-vault exec profile-name -- cdk destroy stack-name
-# List all stacks
-aws-vault exec profile-name -- cdk list
 ```
 
 Replace `profile-name` with the profile name given in the instruction. If no
@@ -369,38 +330,38 @@ deploy.
 #### Verifying a deployment
 
 A CDK deploy that reports `UPDATE_COMPLETE` / `CREATE_COMPLETE` (the `✅` line)
-has shipped the code. Do **not** download or grep the deployed Lambda bundle to
+has shipped the code. Do not download or grep the deployed Lambda bundle to
 "confirm" the new code is present — a completed deploy is the confirmation.
 (Provided the artifact was built fresh: always let the build run before
-deploying — e.g. `turbo run deploy:dev`, which builds first, or run the
-package's own `build` before a direct `cdk deploy`. Never deploy a stale
-pre-built bundle; that, not the deploy status, is what makes people distrust it.)
+deploying, or run the package's own `build` before a direct `cdk deploy`.
+Never deploy a stale pre-built bundle; that, not the deploy status, is what
+makes people distrust it.)
 
-To **verify a deployment**, exercise the deployed behaviour and observe the
+To verify a deployment, exercise the deployed behaviour and observe the
 result: invoke the function or publish the triggering event, then check the
 output/logs/traces (e.g. Langfuse).
 
 ### Lambda
 
-Use **AWS Lambda Powertools for TypeScript** (`@aws-lambda-powertools/*`) as the standard toolkit for all Lambda handlers:
+Use AWS Lambda Powertools for TypeScript (`@aws-lambda-powertools/*`) as the standard toolkit for all Lambda handlers:
 
 - **Logger** (`@aws-lambda-powertools/logger`) — structured JSON logging. Set `serviceName` per handler.
 - **Parameters** (`@aws-lambda-powertools/parameters`) — retrieve secrets and config from Secrets Manager, SSM, etc. Use `getSecret()` for API keys rather than passing them as plaintext environment variables.
 - **Batch** (`@aws-lambda-powertools/batch`) — use `BatchProcessor` with `processPartialResponse` for any Lambda triggered by SQS or DynamoDB Streams. This handles partial batch failures correctly (reports `batchItemFailures`).
 - **Idempotency** (`@aws-lambda-powertools/idempotency`) — use for handlers where at-least-once delivery requires deduplication.
 
-In TypeScript projects, type Lambda handlers and events using **`@types/aws-lambda`** wherever applicable (e.g. `APIGatewayProxyHandler`, `SQSHandler`, `DynamoDBStreamHandler`, `ScheduledHandler`, `S3Handler`, `EventBridgeHandler`). If the package is not already a dev dependency, recommend adding it (`npm install -D @types/aws-lambda`) before writing the handler rather than hand-rolling types or using `any`.
+In TypeScript projects, type Lambda handlers and events using `@types/aws-lambda` wherever applicable (e.g. `APIGatewayProxyHandler`, `SQSHandler`, `DynamoDBStreamHandler`, `ScheduledHandler`, `S3Handler`, `EventBridgeHandler`). If the package is not already a dev dependency, recommend adding it (`npm install -D @types/aws-lambda`) before writing the handler rather than hand-rolling types or using `any`.
 
 #### Caching across warm invocations
 
 Lambda containers are reused: anything awaited or constructed in the handler
-body is paid on **every** invocation, not just cold start. Expensive init —
+body is paid on every invocation, not just cold start. Expensive init —
 SSM parameters, secrets, DB connections, SDK/service clients — must be cached
 at module level so warm invocations skip it. Never call `getParameter` /
 `getSecret` directly in the handler path (Powertools' built-in cache has a
 short default `maxAge` and is not a substitute).
 
-The canonical shape is a module-level **promise cache**: memoize the in-flight
+The canonical shape is a module-level promise cache: memoize the in-flight
 promise, validate the result inside it, and reset to `null` on failure so a
 transient error is retried on the next invocation instead of being cached
 forever:
@@ -430,12 +391,12 @@ A cold-start-only value cache (`if (!cached) { cached = ... }` assigned only
 after a successful await) is an acceptable equivalent inside a handler module —
 don't churn existing code between the two shapes.
 
-Corollary: wire services **once per container** (module scope, or a memoized
+Corollary: wire services once per container (module scope, or a memoized
 `getApp()`/factory). An object constructed per invocation defeats any caching
 it does internally — e.g. a service that lazily fetches its encryption key on
 first use re-fetches it every invocation if the handler news it up per event.
 
-The caching is the **handler's** job, not the collaborator's. A helper, client
+The caching is the handler's job, not the collaborator's. A helper, client
 or service takes resolved values — a secret as a `string`, a connection as a
 connection — and knows nothing about how often it is built. The handler
 memoizes the whole object once per container.
@@ -464,8 +425,8 @@ Take the `T`.
 #### Handler exports in ADOT environments
 
 When a Lambda uses the ADOT (AWS Distro for OpenTelemetry) layer with the
-`aws-lambda` auto-instrumentation, the handler **must** be exported with
-`module.exports = { handler }`, **not** `export const handler`. The ADOT layer
+`aws-lambda` auto-instrumentation, the handler must be exported with
+`module.exports = { handler }`, not `export const handler`. The ADOT layer
 hot-patches `exports.handler` at init via `Object.defineProperty`; esbuild
 compiles `export const handler` to a non-configurable getter, so the patch throws
 `TypeError: Cannot redefine property: handler` and the function fails at init —
@@ -493,7 +454,7 @@ j issue comment add ISSUE-KEY "comment text"
 ## Bitbucket
 
 Repos hosted on Bitbucket (`origin` pointing at `bitbucket.org` or a Data
-Center host) are managed with the Bitbucket CLI, whose binary is **`bkt`** —
+Center host) are managed with the Bitbucket CLI, whose binary is `bkt` —
 installed by the `bitbucket-cli` formula from the `avivsinai/tap`. Use it for
 pull requests, pipelines and repository queries; `gh` will not work against
 these remotes.
@@ -510,7 +471,7 @@ Notes:
 
 - There is no `--head` / branch filter on `bkt pr list`. List and grep for the
   branch name instead.
-- `bkt pr create` defaults the target to the **remote's default branch**. Where
+- `bkt pr create` defaults the target to the remote's default branch. Where
   a team integrates into a branch other than the default (e.g. `develop`), pass
   `--target` explicitly rather than relying on the default.
 - `--json` plus `--jq` is supported on commands that produce structured output.
@@ -559,6 +520,12 @@ instead.
   rather than merging the trunk in. A branch already pushed then needs
   `git push --force-with-lease`: fine before a pull request exists, ask
   first once one is open.
+- Leave git config as it is.
+- Let hooks run; skip them (`--no-verify`) only when asked.
+- Make a new commit rather than amending one, unless asked to amend.
+- Ask before a command that discards work: `reset --hard`, `checkout .`,
+  `clean -f`.
+- Keep secrets and `.env` files out of commits.
 
 ### Staging Scope
 
@@ -569,7 +536,7 @@ your change and someone else's, stage only your lines.
 
 ### Lockfile Conflict Resolution
 
-When a lockfile (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`) has merge or rebase conflicts, **never** just pick a side. Instead:
+When a lockfile (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`) has merge or rebase conflicts, do not just pick a side. Instead:
 
 1. `git checkout --theirs <lockfile>`
 2. Run the package manager install (e.g. `npm install`) to regenerate it
@@ -583,7 +550,7 @@ instruction to raise it - say the branch is ready.
 
 A pull request going up is the moment other people get asked to look at it,
 and the user decides when that happens. So when they ask for a pull request,
-open it as a **draft**: that gives them a diff and a description to review on
+open it as a draft: that gives them a diff and a description to review on
 their own before anyone else is invited, and they mark it ready when they are
 happy. Open it ready-for-review only when they say so. One "raise the PR"
 covers that pull request only, not the next piece of work.
@@ -599,9 +566,9 @@ Commit, push, stop. Do not deploy to dev unless asked - offer, do not act.
 
 - Give a brief summary of what was done
 - If relevant, note what was intentionally excluded and why
-- Do NOT list or summarise individual file changes - reviewers can read the
+- Do not list or summarise individual file changes - reviewers can read the
   diff
-- Do NOT include a "Test Plan" section, and do NOT describe how the change was
+- Do not include a "Test Plan" section, and do not describe how the change was
   verified anywhere in the description unless explicitly asked for
 - Never mention the pipeline or CI in the description either - not its state,
   not changes made to it, not what it needs set up. If the change touched the
@@ -610,21 +577,15 @@ Commit, push, stop. Do not deploy to dev unless asked - offer, do not act.
 
 ### Pull Request Reviews
 
-When reviewing a pull request - or your own changes before opening one - apply
-these in addition to checking correctness.
-
-#### YAGNI
-
-Flag production surface that has no caller: public methods, exported types,
-repository/service functions, config, routes, or endpoints exercised only by
-tests, or by nothing at all. It is deleted, or deferred until a real consumer
-exists.
+When reviewing a pull request - or your own changes before opening one - check
+correctness, and flag production surface that has no caller (YAGNI): public
+methods, exported types, repository/service functions, config, routes, or
+endpoints exercised only by tests, or by nothing at all. It is deleted, or
+deferred until a real consumer exists.
 
 ## Clean Up
 
-When the user says a feature is finished and asks to clean up, run through these:
-
-### Worktrees
+When the user says a feature is finished and asks to clean up:
 
 - If this session — or an agent spawned during it — created git worktrees, tidy
   them up once the work is merged or abandoned. List them with
@@ -632,8 +593,8 @@ When the user says a feature is finished and asks to clean up, run through these
   session-created one, and `git worktree prune` to clear stale administrative
   entries.
 - Never force-remove a worktree that has uncommitted or unpushed changes. Check
-  its state first (`git -C <path> status`, `git -C <path> log --oneline @{u}..`)
-  and surface anything unmerged to the user rather than discarding it.
+  it has no uncommitted changes and nothing unpushed, and surface anything
+  unmerged to the user rather than discarding it.
 
 ## Memory
 
@@ -657,12 +618,27 @@ let the register hold the ruling.
 Do not edit any CLAUDE.md as a side effect of other work. If an edit seems
 warranted, propose what and why first and wait for approval.
 
+## Control Structures
+
+Use braces for every control structure (if, for, while, etc.), never the
+shorthand syntax:
+
+```typescript
+// ❌ Bad
+if (condition) statement
+
+// ✅ Good
+if (condition) {
+  statement
+}
+```
+
 ## Code Comments
 
 - Code should be self-documenting. Reduce the need for comments.
 - Complexity alone does not license a comment. A procedure that is hard to
   follow needs better names and smaller pieces, not narration bolted on top.
-- DO NOT add function documentation (JSDoc, docstrings, etc.) UNLESS that
+- Add function documentation (JSDoc, docstrings, etc.) only where that
   convention already exists in the codebase.
 - **Comment the surprise, not the code.** A comment earns its place only if,
   without it, a reader would be liable to change the code *incorrectly* — an
@@ -678,10 +654,10 @@ warranted, propose what and why first and wait for approval.
   temporary, tactical, a quick win or otherwise short-lived (e.g. "goes when
   X does"): such a comment is noise that outlives the thing it describes.
 - A well-named constant is self-documenting. Prefer `SQS_HARD_BATCH_LIMIT = 10`
-  over a bare `10` with a comment beside it, and do NOT then comment the
+  over a bare `10` with a comment beside it, and do not then comment the
   constant: a comment that restates its name is narration. Put the meaning in
   the name, not in a comment above it.
-- NEVER put machine- or environment-specific config into comments (or code):
+- Keep machine- or environment-specific config out of comments (or code):
   local profile names (e.g. an AWS profile), personal file paths, per-developer
   env values. They vary by machine and mean nothing to the next reader. State
   the requirement generically ("needs AWS credentials"), not your setup.
@@ -697,11 +673,14 @@ warranted, propose what and why first and wait for approval.
   explain it in the test that pins it, and name the test so the rule reads from
   the runner's output. A paragraph above a function describing how the logic
   behaves is a sign the test names are not doing their job.
-- **Describe what is, not the null.** When reversing one of your own earlier
-  decisions in an unmerged document, write the thing as it now is. Do not
-  leave "X is not a component" or "there is no X", or a rejected-alternative
-  bullet for an idea only your own draft ever proposed - a reader who never
-  saw the draft is being told not to think something they never thought.
+
+## Describe what is, not the null
+
+When reversing one of your own earlier decisions in an unmerged document,
+write the thing as it now is. Do not leave "X is not a component" or "there
+is no X", or a rejected-alternative bullet for an idea only your own draft
+ever proposed - a reader who never saw the draft is being told not to think
+something they never thought.
 
 ## References
 
@@ -742,32 +721,6 @@ any other written output:
 - "wrinkles"
 - "worth knowing" (and "two things worth knowing" etc.) - just state the thing
 
-## TypeScript
-
-- Do NOT use dynamic imports (`import()`) - use static imports only
-- ALWAYS use braces for control structures (if, for, while, etc.) - never use shorthand syntax
-  ```typescript
-  // ❌ Bad
-  if (condition) statement
-
-  // ✅ Good
-  if (condition) {
-    statement
-  }
-  ```
-
-### Type Safety
-
-- Do NOT use `as` type assertions to cast unvalidated data (e.g. `JSON.parse(x) as Foo`). Parse and validate at runtime instead (e.g. with Zod).
-- Avoid `any` — prefer `unknown` and narrow with type guards or schema validation.
-
-### Function Signatures
-
-- Prefer an object over positional arguments for function parameters, above
-  all where a parameter is optional (avoids `undefined` in calls) or the
-  signature is likely to grow. Positional arguments suit only a simple
-  function with a small, fixed number of required parameters.
-
 ## Node.js Package Managers
 
 If tools like `yarn` or `pnpm` are not available in PATH:
@@ -777,22 +730,7 @@ If tools like `yarn` or `pnpm` are not available in PATH:
 
 ### Monorepo Workspaces
 
-In a monorepo, **always use the package manager's workspace flag** to run commands in the context of a specific package. Never hack together paths to binaries in `node_modules/.bin/`.
-
-```bash
-# npm workspaces
-npm -w @scope/package-name run build
-npm -w @scope/package-name exec cdk synth
-npm -w @scope/package-name test
-
-# yarn workspaces
-yarn workspace @scope/package-name run build
-yarn workspace @scope/package-name exec cdk synth
-
-# pnpm workspaces
-pnpm --filter @scope/package-name run build
-pnpm --filter @scope/package-name exec cdk synth
-```
+In a monorepo, use the package manager's workspace flag to run commands in the context of a specific package. Never hack together paths to binaries in `node_modules/.bin/`.
 
 This ensures the command runs with the correct working directory, PATH, and dependency resolution for that package.
 
@@ -806,47 +744,13 @@ This ensures the command runs with the correct working directory, PATH, and depe
 
 ## PDFs
 
-To read, render, or extract content from PDFs, use the **poppler** CLI. It is
-available on `PATH` as a containerised tool (a `docker run` wrapper) — do NOT
+To read, render, or extract content from PDFs, use the poppler CLI. It is
+available on `PATH` as a containerised tool (a `docker run` wrapper) — do not
 install poppler via Homebrew or `apt`.
-
-- `pdftoppm` — rasterise pages to images (this is what the PDF-reading path uses)
-- `pdftotext` — extract text
-- `pdfinfo` — inspect metadata / page count
-
-## AI Applications
-
-### Testing & Evaluation
-
-#### Single-Step Evals
-
-Test one LLM call at a time, not a full agent pipeline end-to-end: a failure
-points directly to the broken component, and a test costs 1 LLM call against
-10+. This is unit testing applied to agents.
-
-- Test properties, not exact values - LLM outputs are non-deterministic
-  ```python
-  # Bad: brittle, will break across runs
-  assert result["tech_stack"] == ["Python", "Django", "PostgreSQL"]
-
-  # Good: tests the properties that matter
-  assert "Python" in result["tech_stack"]
-  assert len(result["tech_stack"]) >= 2
-  ```
-
-## Documentation Lookup
-
-When working with frameworks or libraries and needing to look up documentation
-(APIs, usage patterns, how-to guides), prefer using the Context7 MCP tool if it
-is available. This provides up-to-date, version-specific documentation
-directly.
 
 ## Revision and Studying
 
 ### Mochi Cards
 
 When creating Mochi cards:
-- DO NOT add tags unless explicitly asked to
-- Focus on the content of the card rather than categorization
-
-@RTK.md
+- Add tags only when explicitly asked to

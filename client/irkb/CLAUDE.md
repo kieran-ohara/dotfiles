@@ -179,3 +179,23 @@ The trigger is the shape changing, not a node's contents. It goes in the plan
 where there is one, and in the pull request description otherwise. This is the
 shape the diff cannot show, so it is not the file summary reviewers are told to
 read for themselves.
+
+## AI Applications
+
+### Testing & Evaluation
+
+#### Single-Step Evals
+
+Test one LLM call at a time, not a full agent pipeline end-to-end: a failure
+points directly to the broken component, and a test costs 1 LLM call against
+10+. This is unit testing applied to agents.
+
+- Test properties, not exact values - LLM outputs are non-deterministic
+  ```python
+  # Bad: brittle, will break across runs
+  assert result["tech_stack"] == ["Python", "Django", "PostgreSQL"]
+
+  # Good: tests the properties that matter
+  assert "Python" in result["tech_stack"]
+  assert len(result["tech_stack"]) >= 2
+  ```

@@ -4,6 +4,7 @@
     "commit": "",
     "pr": ""
   },
+  "includeGitInstructions": false,
   "permissions": {
     "allow": [
       "Bash(AWS_PROFILE* aws cloudformation describe-stack-resources *)",
@@ -401,7 +402,7 @@
       "### User-specific",
       "**Primary use of Claude Code**: software development on the app-kit monorepo (Star sales-tech-audit product: CRM, Enrich, Support services)",
       "**Trusted repo**: github.com/irkb/app-kit (private) — the working directory's repo and its `origin` remote; private visibility means confidential material is fine to commit here, but secrets/credentials are never cleared into it",
-      "**Org-specific CLIs**: `aws-vault` (required for CDK commands per CLAUDE.md, never for standard AWS CLI), `j` (Jira CLI), `bkt` (Bitbucket CLI, for bitbucket.org-hosted repos — not applicable to this GitHub-hosted repo), `gh stack` (stacked-branch workflow), `rtk` (seen in usage, referenced in ~/.claude/CLAUDE.md via @RTK.md import)",
+      "**Org-specific CLIs**: `aws-vault` (required for CDK commands per CLAUDE.md, never for standard AWS CLI), `j` (Jira CLI), `bkt` (Bitbucket CLI, for bitbucket.org-hosted repos — not applicable to this GitHub-hosted repo), `gh stack` (stacked-branch workflow), `rtk` (seen in usage)",
       "routine under packages/apps/sales-tech-audit/ prefix qualifies as this project's normal working area (per CLAUDE.md monorepo structure)"
     ]
   },
