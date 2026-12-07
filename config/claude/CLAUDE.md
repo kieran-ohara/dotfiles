@@ -221,17 +221,13 @@ fine.
   the runner's output. A paragraph above a function describing how the logic
   behaves is a sign the test names are not doing their job.
 
-### Follow the Twelve-Factor App
+### Use a config value exactly as given
 
-We follow the [Twelve-Factor App](https://12factor.net/) methodology closely.
-
-Above all, Factor III - Config:
-
-- Use a config value exactly as it was given. Never substitute another form of
-  it, or invent a value for an environment nobody has confirmed (a topic, a
-  prefix, a variable name) - find it in the code, config or a message first,
-  and where it isn't there, ask. A guessed value for another environment ships
-  as fact.
+Use a config value exactly as it was given. Never substitute another form of
+it, or invent a value for an environment nobody has confirmed (a topic, a
+prefix, a variable name) - find it in the code, config or a message first, and
+where it isn't there, ask. A guessed value for another environment ships as
+fact.
 
 ## Testing
 
@@ -525,10 +521,10 @@ it, what it needs set up. Add any of those only when asked.
 
 ### Pull Request Reviews
 
-When reviewing a pull request - or your own changes before opening one - check
-correctness, and flag production surface that has no caller (YAGNI): public
-methods, exported types, repository/service functions, config, routes, or
-endpoints exercised only by tests, or by nothing at all. It is deleted, or
+When reviewing a pull request - or your own changes before opening one - flag
+production surface that has no caller (YAGNI): public methods, exported types,
+repository/service functions, config, routes, or endpoints exercised only by
+tests, or by nothing at all. It is deleted, or
 deferred until a real consumer exists.
 
 ### Cleaning up worktrees
@@ -678,7 +674,7 @@ the ADOT layer before choosing the export style. When in doubt, prefer
 
 ### Jira
 
-Claude has access to Jira via the Jira CLI (`j`). Use it to view, create, update, and search for issues.
+Jira's CLI is `j`.
 
 Use a positional argument for the comment body — there is no `--body` flag:
 
