@@ -642,6 +642,10 @@ instead.
 - Ask before creating a worktree, as for a branch switch: say which branch it
   is for and where it will go. A worktree made unasked is one more checkout
   for the user to find and clean up later.
+- To bring a branch up to date with its trunk, rebase onto `origin/<trunk>`
+  rather than merging the trunk in. A branch already pushed then needs
+  `git push --force-with-lease`: fine before a pull request exists, ask
+  first once one is open.
 
 ### Staging Scope
 
