@@ -290,6 +290,13 @@ fails only when a lower-level one does is duplication; delete it. Check by
 breaking each rule in turn and recording which tests fail: a test that never
 fails alone goes, and a wire nothing catches gets one test.
 
+#### Do not cover a state the system cannot reach
+
+Before handling or testing a null or missing case, follow the value back to its
+producer - schemas, ingest, constraints - and, where a datastore is involved,
+count the rows. If nothing can produce it, drop the branch. If old data can,
+fix the data and constrain it rather than coding around it.
+
 #### Use the test setup the codebase already has
 
 TDD is followed using the **established test patterns of the codebase** — its
