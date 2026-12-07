@@ -1,6 +1,22 @@
 # Own repositories
 
-## Fix it in the change that owns it
+## Writing
+
+### Diagrams
+
+Draw diagrams in Mermaid rather than ASCII or prose. It renders natively in
+GitHub, so a diagram stays readable in the file where it lives.
+
+When a change moves, removes or re-parents parts of a tree - components,
+modules, services - show that tree before and after rather than describing it.
+The trigger is the shape changing, not a node's contents. It goes in the plan
+where there is one, and in the pull request description otherwise. This is the
+shape the diff cannot show, so it belongs in the description even though the
+file list does not.
+
+## Code
+
+### Fix it in the change that owns it
 
 When a change already touches a piece of code and that code has a problem
 worth fixing, fix it there. Do not defer it to a follow-up ticket to keep the
@@ -8,7 +24,23 @@ diff small or to protect a reviewer's time: these repos are worked solo, so
 the separate review that deferral buys does not exist. Raise a ticket only
 for work that genuinely sits outside the change.
 
+### Single-step evals
+
+Test one LLM call at a time, not a full agent pipeline end-to-end: a failure
+points directly to the broken component, and a test costs 1 LLM call against
+10+. This is unit testing applied to agents.
+
+- Test properties, not exact values - LLM outputs are non-deterministic
+
 ## Spec-kit
+
+### `specs/` belongs to spec-kit
+
+The `specs/` tree holds spec-kit's own artefacts and nothing else - its
+numbering, its lifecycle, its `/speckit-*` commands. A brief written for
+another agent, a scratch document, a throwaway note: those go somewhere
+temporary, and where exactly does not matter. Putting them under `specs/`
+makes them look like a feature that was specified.
 
 ### Check for designs before the spec
 
@@ -83,14 +115,6 @@ order, stack position and merge order are one number, not two sequences to
 reconcile. Do not infer an ordering rule from a past stack's merge
 timestamps.
 
-### `specs/` belongs to spec-kit
-
-The `specs/` tree holds spec-kit's own artefacts and nothing else - its
-numbering, its lifecycle, its `/speckit-*` commands. A brief written for
-another agent, a scratch document, a throwaway note: those go somewhere
-temporary, and where exactly does not matter. Putting them under `specs/`
-makes them look like a feature that was specified.
-
 ### Reviewing spec-driven work
 
 When reviewing a change that came out of a spec-kit workflow (a `specs/<n>/`
@@ -113,7 +137,7 @@ trip to the diff; the two lines it refers to do not.
 
 ## Git
 
-### Commit Style
+### Commits
 
 Write plain, descriptive commit messages. Never use Conventional Commits or
 any other prefix convention (`feat:`, `fix:`, `chore:`, `refactor:`).
@@ -150,23 +174,3 @@ When cleaning up a finished feature:
   `git branch -d`'s merged-check refuses them.
 - Remote branches are usually auto-deleted on merge; confirm with
   `git ls-remote --heads origin '<pattern>'` before assuming they linger.
-
-## Diagrams
-
-Draw diagrams in Mermaid rather than ASCII or prose. It renders natively in
-GitHub, so a diagram stays readable in the file where it lives.
-
-When a change moves, removes or re-parents parts of a tree - components,
-modules, services - show that tree before and after rather than describing it.
-The trigger is the shape changing, not a node's contents. It goes in the plan
-where there is one, and in the pull request description otherwise. This is the
-shape the diff cannot show, so it belongs in the description even though the
-file list does not.
-
-## Single-step evals
-
-Test one LLM call at a time, not a full agent pipeline end-to-end: a failure
-points directly to the broken component, and a test costs 1 LLM call against
-10+. This is unit testing applied to agents.
-
-- Test properties, not exact values - LLM outputs are non-deterministic
