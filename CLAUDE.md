@@ -42,7 +42,7 @@ This is a comprehensive dotfiles repository using **dotbot** for deployment mana
 - **`config/`** - All application configuration files organized by tool
 - **`local/share/`** - Local data including shell functions, scripts, and package management
 - **`os/`** - OS-specific installation configurations (default, macos)
-- **`client/`** - Per-client environment and secrets, linked into `~/src/<client>`
+- **`client/`** - Per-client environment, secrets and conventions, linked into `~/src/<client>`
 - **`dotbot/`** - Dotbot deployment framework (git submodule)
 
 ### Key Components
@@ -110,11 +110,18 @@ stale the moment the secret rotates, and only refreshes on the next `./install`.
 > virtual filesystem. Read them (`wc -lc`, `grep`) or check `mise env -C
 > ~/src/<client>` before concluding a mount is empty.
 
+A client's conventions are inherited the same way. `client/<name>/CLAUDE.md`
+is symlinked to `~/src/<name>/CLAUDE.md`, and Claude Code loads a CLAUDE.md
+from every directory above the one it starts in, so the file applies to every
+session beneath that root and to none outside it. Rules that hold only for
+one client go there, not in the global `config/claude/CLAUDE.md`.
+
 Adding a client:
 
-1. Create `client/<name>/.mise.toml`.
-2. Add `~/src/<name>` to `create:` and the `.mise.toml` link to `link:` in
-   `os/macos/install.conf.yaml`.
+1. Create `client/<name>/.mise.toml` and, where the client has conventions of
+   its own, `client/<name>/CLAUDE.md`.
+2. Add `~/src/<name>` to `create:` and a link for each of those files to
+   `link:` in `os/macos/install.conf.yaml`.
 3. Create a 1Password Environment and mount it at `~/src/<name>/.env`.
 
 `config/zsh/.zshenv.secrets.tmpl` remains on `op inject` deliberately: 1mcp

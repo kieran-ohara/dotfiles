@@ -22,6 +22,7 @@
       force: true
     ~/Library/LaunchAgents/me.kieranbamforth.1mcp.plist: os/macos/me.kieranbamforth.1mcp.plist
     ~/src/arden/.mise.toml: client/arden/.mise.toml
+    ~/src/arden/CLAUDE.md: client/arden/CLAUDE.md
     ~/src/irkb/.mise.toml: client/irkb/.mise.toml
     ~/src/personal/.mise.toml: client/personal/.mise.toml
 
