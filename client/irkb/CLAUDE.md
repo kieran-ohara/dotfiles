@@ -34,9 +34,8 @@ ahead of the spec.
 
 A spec carries behaviour - order, presence, copy, placement by device. Shape,
 colour, spacing, component boundaries and token names are the plan's, read
-from the frames. And a spec describes
-its own slice only - it does not name, hand off to, or caveat around the work
-that follows it.
+from the frames. And a spec describes its own slice only - it does not name,
+hand off to, or caveat around the work that follows it.
 
 A spec's Input never mentions the design, even when the request did ("per the
 Figma designs"). The implementation always covers the design, so the spec's
@@ -134,8 +133,8 @@ GitHub's diff, and the history gets squashed later. Push fast-forward.
 
 ### Stacks
 
-After a push, do not rebase, reorder or otherwise restructure a `gh stack`
-unless asked - offer, do not act. If a change logically belongs on another
+After a push, leave a `gh stack`'s structure as it is, and offer a rebase or
+reorder rather than making one. If a change logically belongs on another
 layer of the stack, say so and leave it where it is.
 
 When cleaning up a finished feature:
