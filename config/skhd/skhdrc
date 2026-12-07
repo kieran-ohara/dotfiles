@@ -2,19 +2,20 @@ cmd + alt + ctrl + shift - 0 : open -a Zotero
 cmd + alt + ctrl + shift - 9 : open -a "Microsoft Word"
 cmd + alt + ctrl + shift - b : open -a Obsidian
 cmd + alt + ctrl + shift - c : open -a Calendar
-cmd + alt + ctrl + shift - e : open -a Preview
 cmd + alt + ctrl + shift - d : open -a Safari
+cmd + alt + ctrl + shift - e : open -a Preview
 cmd + alt + ctrl + shift - f : open -a Finder
 cmd + alt + ctrl + shift - g : open -a UTM
+cmd + alt + ctrl + shift - h : open -a "Google Chrome"
 cmd + alt + ctrl + shift - i : open -a Alacritty
 cmd + alt + ctrl + shift - k : open -a Slack
 cmd + alt + ctrl + shift - m : open -a Simulator
 cmd + alt + ctrl + shift - n : open -a Flipper
 cmd + alt + ctrl + shift - o : open -a orca
 cmd + alt + ctrl + shift - p : open -a Spotify
+cmd + alt + ctrl + shift - q : open -a "1Password"
 cmd + alt + ctrl + shift - r : open -a OmniFocus
 cmd + alt + ctrl + shift - s : open -a "System Preferences"
 cmd + alt + ctrl + shift - u : open -a "Mail"
-cmd + alt + ctrl + shift - q : open -a "1Password"
 cmd + alt + ctrl + shift - x : open -a GitX
 cmd + alt + ctrl + shift - z : open -a "Microsoft Teams"
