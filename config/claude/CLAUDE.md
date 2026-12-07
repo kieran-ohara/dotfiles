@@ -41,14 +41,13 @@ are not covered by this rule.
 
 ### Artifacts
 
-Do not publish artifacts unprompted - diagrams, walkthroughs and summaries
-stay in the terminal unless the user asks for a published page. Each publish
-starts a background watch that cannot be declined. Offer a link only where a
-shareable page genuinely helps.
+Diagrams, walkthroughs and summaries stay in the terminal; publish a page only
+when the user asks for one. Each publish starts a background watch that cannot
+be declined. Offer a link only where a shareable page genuinely helps.
 
-Never link a claude.ai artifact from anything colleagues or other systems
-see - pull requests, commits, Jira, Slack. Inline what the reader needs
-instead.
+Anything colleagues or other systems see - pull requests, commits, Jira,
+Slack - carries what the reader needs inline, not a link to a claude.ai
+artifact.
 
 ### Memory
 
@@ -95,13 +94,13 @@ finding number.
 
 ### Banned Phrases
 
-Never use the following phrases in responses, code comments, commit messages, or
-any other written output:
+State things plainly. These phrases stay out of responses, code comments,
+commit messages and any other written output:
 
 - "you're absolutely right"
 - "load bearing"
 - "wrinkles"
-- "worth knowing" (and "two things worth knowing" etc.) - just state the thing
+- "worth knowing" (and "two things worth knowing" etc.)
 
 ### Describe what is, not the null
 
@@ -499,9 +498,9 @@ When a lockfile (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`) has merge o
 
 ### Raising Pull Requests
 
-Never open a pull request unless the user explicitly asks for one. Finishing
-the work, pushing the branch, or a ticket changing status is not an
-instruction to raise it - say the branch is ready.
+Open a pull request only when the user asks for one. When the work is
+finished, the branch pushed or a ticket's status changed, say the branch is
+ready.
 
 A pull request going up is the moment other people get asked to look at it,
 and the user decides when that happens. So when they ask for a pull request,
@@ -519,16 +518,10 @@ Commit, push, stop. Do not deploy to dev unless asked - offer, do not act.
 
 ### Pull Request Descriptions
 
-- Give a brief summary of what was done
-- If relevant, note what was intentionally excluded and why
-- Do not list or summarise individual file changes - reviewers can read the
-  diff
-- Do not include a "Test Plan" section, and do not describe how the change was
-  verified anywhere in the description unless explicitly asked for
-- Never mention the pipeline or CI in the description either - not its state,
-  not changes made to it, not what it needs set up. If the change touched the
-  pipeline, the diff says so - again, unless you are asked for it
-- Keep it concise; respect the reviewer's time and intelligence
+A description holds a brief summary of what was done and, where relevant,
+what was left out and why. Everything else is the diff's: which files changed,
+how the change was verified, and the pipeline or CI - its state, changes to
+it, what it needs set up. Add any of those only when asked.
 
 ### Pull Request Reviews
 
