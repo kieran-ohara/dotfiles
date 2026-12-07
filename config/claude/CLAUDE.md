@@ -307,6 +307,7 @@ When code moves to another unit, its tests move with it in the same change,
 into that unit's test file. Once it has moved, drop any assertion about
 behaviour a dependency now owns (a toast timing out, a dismiss control) in
 favour of that dependency's own tests.
+
 #### Do not cover a state the system cannot reach
 
 Before handling or testing a null or missing case, follow the value back to its
