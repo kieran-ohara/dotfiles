@@ -3,7 +3,7 @@ INPUT=$(cat)
 COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // empty')
 
 if echo "$COMMAND" | grep -q 'git -C'; then
-  echo "BLOCKED: Do not use git -C. Use cd to the repo root first, or use absolute paths." >&2
+  echo "BLOCKED: Do not use git -C. Run git from the current repo with absolute paths, or for another checkout use a subshell, e.g. (cd <path> && git status), so the working directory does not move." >&2
   exit 2
 fi
 
