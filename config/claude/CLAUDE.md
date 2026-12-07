@@ -6,10 +6,9 @@ These principles MUST be followed at all times.
 
 ### Build one feature at a time.
 
-- Changes to the codebase should be small.
-- Changes should be focused on a single purpose at a time.
-- Changes should be able to be committed to git as single, atomic commits.
-- Do NOT make sweeping changes across multiple parts of the codebase at once.
+Keep each change small and focused on a single purpose, so it can be
+committed as one atomic commit rather than sweeping across several parts of
+the codebase.
 
 When several changes are on the table and one is approved, ask whether the
 approval covers the others before making them - even when they touch the same
@@ -55,8 +54,9 @@ its words.
 
 A spec states each behaviour once, in the acceptance scenario that tests it.
 A story's narrative says who wants what and why; a functional requirement
-carries only a rule no single scenario holds. No scenario asserts an absence -
-what does not appear, or what stays unchanged.
+carries only what no scenario does - a rule across scenarios, or a case none
+of them covers. No scenario asserts an absence - what does not appear, or
+what stays unchanged.
 
 Nor does it describe the system as it stands today - the dialog as it is now,
 "exactly as it does today". Existing behaviour carries on unless the request
@@ -64,10 +64,6 @@ says otherwise, so a spec does not restate it, either as a comparison or as a
 requirement that it stay unchanged. Where the request changes something, the
 spec states the new behaviour. The evidence that prompted the work, such as
 production figures, may stay.
-
-Functional requirements do not restate the user stories' acceptance
-scenarios. A requirement earns its place only by saying what no scenario
-does: a rule across scenarios, or a case none of them covers.
 
 A user story is something the product's user experiences. Maintaining the
 product by a reviewed code change - adding an entry to a list, tuning a
@@ -138,10 +134,9 @@ Before writing a helper:
   nothing outside it is shaped by the library.
 - Never ship production surface with no caller. If the only consumer is a test,
   either build the real consumer in the same change or do not build it yet.
-
-Where a datastore or external service is involved, exercise the named service
-against the real technology **through the API its callers will use**, rather
-than driving the client directly from the test.
+  A method that exists purely so a test can observe internal state is not a
+  consumer; verify the behaviour through the real seam instead (e.g. query
+  the datastore directly).
 
 #### The file structure is the smell test
 
@@ -281,23 +276,20 @@ providers a component renders in, an `act()` wrapper, a fixture's
 irrelevant fields. One named after what it builds (`after`, `shown`,
 `restartedIn`) is setup moved out of sight, and goes back in the test.
 
-#### Test each rule once, where it lives
-
-A rule is tested at the level that holds it: a reducer's or selector's rule
-in its own tests, a component's rendering in its own, and a composing
-component's tests only for the wiring between them. A higher-level test that
-fails only when a lower-level one does is duplication; delete it. Check by
-breaking each rule in turn and recording which tests fail: a test that never
-fails alone goes, and a wire nothing catches gets one test.
-
 #### Test each behaviour once, where it is decided
 
-Before adding a test, find which unit makes the decision it asserts and check
-whether that unit's own test already covers it. A parent asserts the wiring
-between its children, not their behaviour again; a pass-through gets one
-assertion in the test that already covers its neighbours, not a test of its
-own; a value-agnostic handler is not parameterised over values it never
-branches on.
+A behaviour is tested by the unit that decides it: a reducer's or selector's
+rule in its own tests, a component's rendering in its own. Before adding a
+test, find that unit and check whether its own test already covers it. A
+parent asserts the wiring between its children, not their behaviour again; a
+pass-through gets one assertion in the test that already covers its
+neighbours, not a test of its own; a value-agnostic handler is not
+parameterised over values it never branches on.
+
+A higher-level test that fails only when a lower-level one does is
+duplication; delete it. Check by breaking each rule in turn and recording
+which tests fail: a test that never fails alone goes, and a wire nothing
+catches gets one test.
 
 A further assertion about a flow an existing test already drives goes into
 that test, not into a sibling with the same setup. A variation earns its own
@@ -345,8 +337,10 @@ expression is valid, not that the schema matches. A mocked repository cannot
 fail the way the real one does — a malformed query or update expression passes
 every mocked test and fails every real call.
 
-The same applies to the deployed shape: prefer exercising the real handler,
-client, or query over a stand-in that merely resembles it.
+Exercise the named service **through the API its callers will use**, rather
+than driving the client directly from the test. The same applies to the
+deployed shape: prefer exercising the real handler, client, or query over a
+stand-in that merely resembles it.
 
 #### Tests must stand alone
 
@@ -444,7 +438,6 @@ AWS_PROFILE=profile-name aws s3 rb bucket-name
 ### CDK
 
 AWS CDK commands **MUST** be executed using `aws-vault` to pass credentials.
-**ONLY use aws-vault for CDK commands, never for standard AWS CLI commands.**
 
 #### Usage Examples
 
@@ -480,8 +473,8 @@ package's own `build` before a direct `cdk deploy`. Never deploy a stale
 pre-built bundle; that, not the deploy status, is what makes people distrust it.)
 
 To **verify a deployment**, exercise the deployed behaviour and observe the
-result — invoke the function or publish the triggering event, then check the
-output/logs/traces (e.g. Langfuse) — rather than inspecting the code artifact.
+result: invoke the function or publish the triggering event, then check the
+output/logs/traces (e.g. Langfuse).
 
 ### Lambda
 
@@ -566,10 +559,6 @@ a promise only makes sense if the caller already knows it is memoized, so the
 class has been built around a caching strategy rather than around what it does.
 Take the `T`.
 
-Memoize the object, not the value inside it. Caching a secret behind a
-`getSecret()` thunk while newing up its consumer per invocation caches the cheap
-part and repeats the rest.
-
 #### Handler exports in ADOT environments
 
 When a Lambda uses the ADOT (AWS Distro for OpenTelemetry) layer with the
@@ -650,7 +639,6 @@ instead.
 
 ### Git Commands
 
-- For git commands involving file paths, `cd` to the root of the project first.
 - Several worktrees of one repo are usually live at once, sharing a git dir
   and a stash stack. Say which worktree you are operating in whenever the
   effect depends on it - pulling, rebasing, branching, cleaning up - rather
@@ -679,9 +667,8 @@ your change and someone else's, stage only your lines.
 
 ### Commit Style
 
-- **NEVER** use Conventional Commits format
-- NO prefixes like `feat:`, `fix:`, `chore:`, `refactor:`, etc.
-- Write plain, descriptive commit messages without any prefix conventions
+Write plain, descriptive commit messages. Never use Conventional Commits or
+any other prefix convention (`feat:`, `fix:`, `chore:`, `refactor:`).
 
 ### Lockfile Conflict Resolution
 
@@ -694,7 +681,7 @@ When a lockfile (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`) has merge o
 ### Raising Pull Requests
 
 Never open a pull request unless the user explicitly asks for one. Finishing
-the work, pushing the branch, or a ticket moving to "PR raised" is not an
+the work, pushing the branch, or a ticket changing status is not an
 instruction to raise it - stop after the push and say the branch is ready.
 
 A pull request going up is the moment other people get asked to look at it,
@@ -748,11 +735,9 @@ trip to the diff; the two lines it refers to do not.
 #### YAGNI
 
 Flag production surface that has no caller: public methods, exported types,
-repository/service functions, config, routes, or endpoints that are exercised
-only by tests, or by nothing at all. Unused code is a liability - delete it, or
-defer it until a real consumer exists. A method that exists purely so a test can
-observe internal state is NOT a consumer; verify the behaviour through the real
-seam instead (e.g. query the datastore directly).
+repository/service functions, config, routes, or endpoints exercised only by
+tests, or by nothing at all. It is deleted, or deferred until a real consumer
+exists.
 
 #### Spec-driven work (spec-kit / specify)
 
@@ -824,40 +809,6 @@ let the register hold the ruling.
 Do not edit any CLAUDE.md as a side effect of other work. If an edit seems
 warranted, propose what and why first and wait for approval.
 
-## Clients
-
-Conventions that apply only to a particular client's repositories. Where these
-conflict with the general guidance above, the client's convention wins.
-
-### Arden
-
-Repositories under `~/src/arden`. Bitbucket-hosted, so pull requests go through
-`bkt`.
-
-Commits follow the team's style: the ticket number at the front of the
-subject, e.g. `MW-124: Add structured logging foundation`.
-
-Pull requests:
-
-- One pull request per ticket, targeting `develop`. Arden work is not built as
-  a `gh stack`.
-- The ticket number always goes at the front of the title, e.g.
-  `MW-124: Add structured logging foundation`.
-- Never leave the description empty. There is no required format beyond that,
-  so the general pull request guidance above applies.
-- Descriptions skip the context paragraph; the readers wrote the tickets. Say
-  what the change does technically and, where it follows an existing package
-  or pattern, only where it differs and a short why.
-
-Keep your own Jira tickets in step with the work so the team sees progress,
-without asking: assign yourself and move to Work Started when work begins,
-"PR raised/updated" when the pull request is ready for review, and "Ready
-for End to End testing" when it merges. Comments and field edits still need
-an explicit ask. Never move a teammate's ticket.
-
-The team is publishing further PR guides and conventions to their channels;
-update this section as they land.
-
 ## Code Comments
 
 - Code should be self-documenting. Reduce the need for comments.
@@ -865,15 +816,12 @@ update this section as they land.
   follow needs better names and smaller pieces, not narration bolted on top.
 - DO NOT add function documentation (JSDoc, docstrings, etc.) UNLESS that
   convention already exists in the codebase.
-- Avoid silly or unhelpful comments that restate what the code does.
 - **Comment the surprise, not the code.** A comment earns its place only if,
   without it, a reader would be liable to change the code *incorrectly* — an
   external API limit, a silent failure mode, a non-obvious ordering
   requirement, a default that bites. If the comment would still read as true
   with the code deleted, it is narration; delete it. (Usage/invocation headers
   on operator-facing CLIs are also fine.)
-- Do NOT restate the method name in prose above the method. A well-named method
-  is the comment.
 - Do NOT comment that something is temporary, tactical, a quick win, e.g. "goes
   when X does", or otherwise short-lived, unless explicitly asked to. The code
   does not change by being called temporary; the ticket and the pull request
@@ -892,11 +840,6 @@ update this section as they land.
   local profile names (e.g. an AWS profile), personal file paths, per-developer
   env values. They vary by machine and mean nothing to the next reader. State
   the requirement generically ("needs AWS credentials"), not your setup.
-- The same applies to repo-tracked skills and docs. A skill states the
-  **requirement** - the env var it reads, "the operator's record" - never how
-  one machine meets it (which vault or secret manager, which MCP, which
-  wrapper, what the notes are called). How this machine meets it is machine
-  setup and lives in project memory.
 - **Comment density is itself a smell.** A comment above nearly every member
   means either the names are not carrying their weight or rationale is being
   narrated. Both are fixed by deleting the comments, not by improving them.
@@ -995,7 +938,7 @@ If tools like `yarn` or `pnpm` are not available in PATH:
 
 ### Monorepo Workspaces
 
-In a monorepo, **always use the package manager's workspace flag** to run commands in the context of a specific package. Never `cd` into a package directory or hack together paths to binaries in `node_modules/.bin/`.
+In a monorepo, **always use the package manager's workspace flag** to run commands in the context of a specific package. Never hack together paths to binaries in `node_modules/.bin/`.
 
 ```bash
 # npm workspaces
@@ -1016,8 +959,11 @@ This ensures the command runs with the correct working directory, PATH, and depe
 
 ## Shell
 
-- When running development commands (tests, builds, linting, formatting, package managers, etc.), do NOT use `cd`. Always run commands from the repo root using relative or absolute paths.
-- Only use `cd` as a last resort when a tool genuinely requires it to work from a specific directory.
+- Run commands from the repo root using relative or absolute paths - tests,
+  builds, linting, formatting, package managers and git alike - rather than
+  `cd`-ing into a subdirectory.
+- Use `cd` only to get back to the repo root, or as a last resort when a tool
+  genuinely requires a specific directory.
 
 ## PDFs
 
