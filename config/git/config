@@ -15,7 +15,7 @@
 [color]
     ui = auto
 [push]
-    default = upstream
+    default = simple
     autoSetupRemote = true
 [rebase]
     instructionFormat = "%s (%an)"
