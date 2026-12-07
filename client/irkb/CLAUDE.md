@@ -141,10 +141,7 @@ When cleaning up a finished feature:
 
 - If the feature was built as a stack, clean it up with
   `gh stack sync --prune`, run from a branch in the stack (not the trunk)
-  while the local stack tracking still exists. It fetches, fast-forwards the
-  trunk, cascade-rebases any still-open branches, and then prunes - deletes
-  the local branches whose PRs are merged. Do this before the local tracking
-  is lost.
+  while the local stack tracking still exists, before the tracking is lost.
 - If the tracking is already gone (`gh stack view --json` reports "not part
   of a stack"), `sync --prune` has nothing to operate on. Fall back to:
   confirm each PR is `MERGED` (`gh pr list --head <branch> --state all`),
