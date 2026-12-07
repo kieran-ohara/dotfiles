@@ -59,6 +59,10 @@
       "mcp__1mcp-dev__context7_1mcp_query-docs",
       "mcp__1mcp-dev__context7_1mcp_resolve-library-id",
       "mcp__plugin_figma_figma__get_screenshot"
+    ],
+    "deny": [
+      "Bash(j --debug*)",
+      "Bash(j * --debug*)"
     ]
   },
   "model": "opus",

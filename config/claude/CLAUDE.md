@@ -463,6 +463,8 @@ prefixed by the feature (e.g. `cv-extraction-nothing`). Reach for
   repo's integration branch), ask whether the work goes on a new branch or
   a worktree before the first edit - trunks are protected and nothing is
   pushed to them.
+- Cut a new branch from `origin/<trunk>`, not the local trunk, which is often
+  ahead with commits that would ride into the pull request.
 - Ask before creating a worktree, as for a branch switch: say which branch it
   is for and where it will go. A worktree made unasked is one more checkout
   for the user to find and clean up later.
@@ -504,9 +506,6 @@ open it as a draft: that gives them a diff and a description to review on
 their own before anyone else is invited, and they mark it ready when they are
 happy. Open it ready-for-review only when they say so. One "raise the PR"
 covers that pull request only, not the next piece of work.
-
-Cut a pull request's branch from `origin/<trunk>`, not the local trunk,
-which is often ahead with commits that would ride into the PR.
 
 ### After the push
 
