@@ -689,27 +689,15 @@ j issue comment add ISSUE-KEY "comment text"
 ### Bitbucket
 
 Repos hosted on Bitbucket (`origin` pointing at `bitbucket.org` or a Data
-Center host) are managed with the Bitbucket CLI, whose binary is `bkt` —
-installed by the `bitbucket-cli` formula from the `avivsinai/tap`. Use it for
-pull requests, pipelines and repository queries; `gh` will not work against
-these remotes.
-
-```bash
-bkt pr list                 # open PRs in the current repo
-bkt pr list --mine          # your PRs across all repos
-bkt pr view <id>            # description, state, source -> target
-bkt pr create               # source defaults to the current branch
-bkt pipeline list           # Cloud pipelines
-```
-
-Notes:
+Center host) are managed with the Bitbucket CLI, `bkt`. Use it for pull
+requests, pipelines and repository queries; `gh` will not work against these
+remotes.
 
 - There is no `--head` / branch filter on `bkt pr list`. List and grep for the
   branch name instead.
 - `bkt pr create` defaults the target to the remote's default branch. Where
   a team integrates into a branch other than the default (e.g. `develop`), pass
   `--target` explicitly rather than relying on the default.
-- `--json` plus `--jq` is supported on commands that produce structured output.
 
 ### Node.js Package Managers
 
