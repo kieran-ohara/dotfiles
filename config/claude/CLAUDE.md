@@ -290,6 +290,23 @@ fails only when a lower-level one does is duplication; delete it. Check by
 breaking each rule in turn and recording which tests fail: a test that never
 fails alone goes, and a wire nothing catches gets one test.
 
+#### Test each behaviour once, where it is decided
+
+Before adding a test, find which unit makes the decision it asserts and check
+whether that unit's own test already covers it. A parent asserts the wiring
+between its children, not their behaviour again; a pass-through gets one
+assertion in the test that already covers its neighbours, not a test of its
+own; a value-agnostic handler is not parameterised over values it never
+branches on.
+
+A further assertion about a flow an existing test already drives goes into
+that test, not into a sibling with the same setup. A variation earns its own
+test only where its setup differs.
+
+When code moves to another unit, its tests move with it in the same change,
+into that unit's test file. Once it has moved, drop any assertion about
+behaviour a dependency now owns (a toast timing out, a dismiss control) in
+favour of that dependency's own tests.
 #### Do not cover a state the system cannot reach
 
 Before handling or testing a null or missing case, follow the value back to its
