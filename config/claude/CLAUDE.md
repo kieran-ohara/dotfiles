@@ -190,17 +190,18 @@ if (condition) {
 
 ### Code Comments
 
-- Code should be self-documenting. Reduce the need for comments.
-- Complexity alone does not license a comment. A procedure that is hard to
-  follow needs better names and smaller pieces, not narration bolted on top.
+A comment carries a *surprise*: something without which a reader would be
+liable to change the code incorrectly - an external API limit, a silent
+failure mode, a non-obvious ordering requirement, a default that bites.
+Anything else is *narration*: if a comment would still read as true with the
+code deleted, delete it. Hard-to-follow code needs better names and smaller
+pieces, not narration, and a comment above nearly every member means the
+names are not carrying their weight - fixed by deleting comments, not
+improving them. Usage and invocation headers on operator-facing CLIs are
+fine.
+
 - Add function documentation (JSDoc, docstrings, etc.) only where that
   convention already exists in the codebase.
-- **Comment the surprise, not the code.** A comment earns its place only if,
-  without it, a reader would be liable to change the code *incorrectly* — an
-  external API limit, a silent failure mode, a non-obvious ordering
-  requirement, a default that bites. If the comment would still read as true
-  with the code deleted, it is narration; delete it. (Usage/invocation headers
-  on operator-facing CLIs are also fine.)
 - **Design rationale belongs in the commit message and the pull request**, not
   above every member. The code explains what the system does now; the history
   explains why it came to be that way. Do not editorialise in source about
@@ -212,13 +213,9 @@ if (condition) {
   over a bare `10` with a comment beside it, and do not then comment the
   constant: a comment that restates its name is narration. Put the meaning in
   the name, not in a comment above it.
-- **Comment density is itself a smell.** A comment above nearly every member
-  means either the names are not carrying their weight or rationale is being
-  narrated. Both are fixed by deleting the comments, not by improving them.
 - **Describe business logic in the tests, not in implementation comments.**
-  Comments in implementation are for *surprise* only, per the rule above. The
-  behaviour itself — the rules, the cases, the worked examples — belongs in the
-  tests that describe it, because a test is executable and cannot go stale
+  Implementation comments carry surprises only. The behaviour itself — the
+  rules, the cases, the worked examples — belongs in the tests that describe it, because a test is executable and cannot go stale
   silently, whereas a comment restating the same rule is a second copy of the
   spec that will drift from it unnoticed. Where a rule needs explaining,
   explain it in the test that pins it, and name the test so the rule reads from
