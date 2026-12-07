@@ -47,6 +47,10 @@ Because the publish is staged, check the registry before treating a release
 as live. Starting a release publishes for every consumer, so it waits for the
 user's say-so.
 
+## Pull requests
+
+Open a pull request only when asked, and always as a draft.
+
 ## Jira workflow
 
 Keep your own Jira tickets in step with the work so the team sees progress,
