@@ -116,6 +116,10 @@ from every directory above the one it starts in, so the file applies to every
 session beneath that root and to none outside it. Rules that hold only for
 one client go there, not in the global `config/claude/CLAUDE.md`.
 
+`client/irkb/CLAUDE.md` holds the conventions for repositories worked solo on
+GitHub, and is linked into both `~/src/irkb` and `~/src/personal`, so a
+client with its own way of working never loads it.
+
 Adding a client:
 
 1. Create `client/<name>/.mise.toml` and, where the client has conventions of

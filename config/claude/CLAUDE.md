@@ -14,96 +14,6 @@ When several changes are on the table and one is approved, ask whether the
 approval covers the others before making them - even when they touch the same
 file and are already worked out. Sometimes it does; do not assume either way.
 
-### Fix it in the change that owns it
-
-When a change already touches a piece of code and that code has a problem
-worth fixing, fix it there. Do not defer it to a follow-up ticket to keep the
-diff small or to protect a reviewer's time: these repos are worked solo, so
-the separate review that deferral buys does not exist. Raise a ticket only
-for work that genuinely sits outside the change.
-
-### Check for designs before the spec
-
-When a feature has any frontend work, settle "do we have designs for this?"
-before the spec is written, not after implementing. List Claude Artifacts
-(scope "all") for a Design canvas, and ask if nothing turns up. Treat a design
-as an input to the spec alongside clarification; where design and spec
-disagree, surface it at spec time rather than discovering it in review.
-
-Specs name widths by device - phone, tablet, desktop - never in pixels. A
-pixel value in a spec is a guess lifted from a frame, and frames do not always
-marry up with each other or with the app's breakpoints; a spec is followed, so
-the guess becomes a requirement. Where the boundary matters, define it once by
-behaviour (e.g. "the breakpoint at which the pane stops replacing the list")
-and say which side a tablet falls on. Pixels are decided in the plan against
-the stylesheet's existing breakpoints.
-
-More generally: a spec carries behaviour - order, presence, copy, placement
-by device. Shape, colour, spacing, component boundaries
-and token names are the plan's, read from the frames. And a spec describes
-its own slice only - it does not name, hand off to, or caveat around the work
-that follows it.
-
-A spec's Input never mentions the design, even when the request did ("per the
-Figma designs"). The implementation always covers the design, so the spec's
-opening does not point at it.
-
-Copy is the spec's only where the request or a design supplies it. Where
-designs are still to come, the spec says what a message tells the reader, not
-its words.
-
-A spec states each behaviour once, in the acceptance scenario that tests it.
-A story's narrative says who wants what and why; a functional requirement
-carries only what no scenario does - a rule across scenarios, or a case none
-of them covers. No scenario asserts an absence - what does not appear, or
-what stays unchanged.
-
-Nor does it describe the system as it stands today - the dialog as it is now,
-"exactly as it does today". Existing behaviour carries on unless the request
-says otherwise, so a spec does not restate it, either as a comparison or as a
-requirement that it stay unchanged. Where the request changes something, the
-spec states the new behaviour. The evidence that prompted the work, such as
-production figures, may stay.
-
-A user story is something the product's user experiences. Maintaining the
-product by a reviewed code change - adding an entry to a list, tuning a
-threshold - is how a requirement is met, not a story of its own.
-
-### `specs/` belongs to spec-kit
-
-The `specs/` tree holds spec-kit's own artefacts and nothing else - its
-numbering, its lifecycle, its `/speckit-*` commands. A brief written for
-another agent, a scratch document, a throwaway note: those go somewhere
-temporary, and where exactly does not matter. Putting them under `specs/`
-makes them look like a feature that was specified.
-
-When work goes through spec-kit, what goes in is the behaviour settled in
-conversation. Technical design belongs to `/speckit-plan`; do not draft one
-ahead of the spec.
-
-### A task list's phases are the stack
-
-The plan describes the design and the constraints on order, never slices,
-pull requests or stacks; splitting the work is the task list's job. Each
-phase of `tasks.md` becomes one pull request in a `gh stack`: phase 1 is the
-bottom, the last phase is the top, and the stack lands back-to-back. There is
-exactly one
-ordering — build order, stack position and merge order are the same number.
-Never present "build order" and "merge order" as two sequences to reconcile,
-and do not infer an ordering rule from a past stack's merge timestamps.
-
-GitHub refuses auto-merge on a stacked pull request. Asked to auto-merge a
-stack, wait for its checks to pass, then land it with `gh stack merge --yes`
-and the requested method.
-
-A plan carries no Technical Context section: language, dependencies, storage
-and test setup are in the repo's CLAUDE.md and the code. A constraint that
-shapes a decision goes in that decision's research entry.
-
-A quickstart carries no test commands and no steps. Write one only when
-seeing a slice work needs something the acceptance scenarios do not say;
-otherwise there is none.
-
 ### A redirect puts the workflow on hold
 
 When the user interjects a different task mid-workflow, the original workflow is
@@ -665,11 +575,6 @@ untracked files are not yours to sweep up, even when they look related — name
 them and leave them. Where a shared file (a manifest, a lockfile) carries both
 your change and someone else's, stage only your lines.
 
-### Commit Style
-
-Write plain, descriptive commit messages. Never use Conventional Commits or
-any other prefix convention (`feat:`, `fix:`, `chore:`, `refactor:`).
-
 ### Lockfile Conflict Resolution
 
 When a lockfile (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`) has merge or rebase conflicts, **never** just pick a side. Instead:
@@ -692,16 +597,11 @@ happy. Open it ready-for-review only when they say so. One "raise the PR"
 covers that pull request only, not the next piece of work.
 
 Cut a pull request's branch from `origin/<trunk>`, not the local trunk,
-which is often ahead with commits that would ride into the PR. Check scope
-against the remote base (`git diff origin/main...HEAD`,
-`gh pr view --json files`), never against local `main`.
+which is often ahead with commits that would ride into the PR.
 
 ### After the push
 
-Commit, push, stop. Do not deploy to dev, and do not rebase, reorder or
-otherwise restructure a `gh stack`, unless asked - offer, do not act. If a
-change logically belongs on another layer of the stack, say so and leave it
-where it is.
+Commit, push, stop. Do not deploy to dev unless asked - offer, do not act.
 
 On a branch that already has a pull request, commit and push each accepted
 change as it is made rather than holding it locally - review happens on
@@ -710,8 +610,7 @@ never force-push a shared PR branch.
 
 ### Pull Request Descriptions
 
-- Open with a brief "why" - provide context for the change
-- Follow with a brief summary of what was done
+- Give a brief summary of what was done
 - If relevant, note what was intentionally excluded and why
 - Do NOT list or summarise individual file changes - reviewers can read the
   diff
@@ -739,42 +638,9 @@ repository/service functions, config, routes, or endpoints exercised only by
 tests, or by nothing at all. It is deleted, or deferred until a real consumer
 exists.
 
-#### Spec-driven work (spec-kit / specify)
-
-When the change came out of a spec-kit workflow (a `specs/<n>/` directory with
-`spec.md` / `plan.md` / `tasks.md`), additionally check the spec against what
-actually ships:
-
-- If a functional requirement or success criterion mandates a capability the
-  delivered slice has no consumer for, it should be descoped or deferred in the
-  spec - not built speculatively to satisfy the letter of the spec.
-- Requirements describing a deferred consumer (a future read, endpoint, or UI)
-  do not justify building that surface now.
-- Prefer amending the spec to match the delivered scope over adding unused code.
-- A delivered `specs/<feature>/` directory is a historical record. Follow-on
-  work that reverses or extends it carries the new behaviour itself - code,
-  commits, its own spec - and never amends the old one. Amending to match
-  delivered scope applies only while that feature is in flight.
-
 ## Clean Up
 
 When the user says a feature is finished and asks to clean up, run through these:
-
-### Stacked branches (`gh stack`)
-
-- If the feature was built as a stack, clean it up with `gh stack sync --prune`,
-  run from a branch **in** the stack (not the trunk) while the local stack
-  tracking still exists. It fetches, fast-forwards the trunk, cascade-rebases any
-  still-open branches, and then prunes — deletes the **local** branches whose PRs
-  are merged. Do this *before* the local tracking is lost.
-- If the tracking is already gone (`gh stack view --json` reports "not part of a
-  stack"), `sync --prune` has nothing to operate on. Fall back to: confirm each
-  PR is `MERGED` (`gh pr list --head <branch> --state all`), then
-  `git branch -D <branch>`. Force-delete (`-D`) is needed because squash-merged
-  branches are not ancestors of the trunk, so `git branch -d`'s merged-check
-  refuses them.
-- Remote branches are usually auto-deleted on merge; confirm with
-  `git ls-remote --heads origin '<pattern>'` before assuming they linger.
 
 ### Worktrees
 

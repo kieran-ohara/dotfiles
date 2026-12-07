@@ -24,7 +24,9 @@
     ~/src/arden/.mise.toml: client/arden/.mise.toml
     ~/src/arden/CLAUDE.md: client/arden/CLAUDE.md
     ~/src/irkb/.mise.toml: client/irkb/.mise.toml
+    ~/src/irkb/CLAUDE.md: client/irkb/CLAUDE.md
     ~/src/personal/.mise.toml: client/personal/.mise.toml
+    ~/src/personal/CLAUDE.md: client/irkb/CLAUDE.md
 
 - shell:
     - [make dependencies/brew]
