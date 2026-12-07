@@ -264,6 +264,15 @@ providers a component renders in, an `act()` wrapper, a fixture's
 irrelevant fields. One named after what it builds (`after`, `shown`,
 `restartedIn`) is setup moved out of sight, and goes back in the test.
 
+#### Test each rule once, where it lives
+
+A rule is tested at the level that holds it: a reducer's or selector's rule
+in its own tests, a component's rendering in its own, and a composing
+component's tests only for the wiring between them. A higher-level test that
+fails only when a lower-level one does is duplication; delete it. Check by
+breaking each rule in turn and recording which tests fail: a test that never
+fails alone goes, and a wire nothing catches gets one test.
+
 #### Use the test setup the codebase already has
 
 TDD is followed using the **established test patterns of the codebase** — its
