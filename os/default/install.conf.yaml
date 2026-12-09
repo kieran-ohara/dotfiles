@@ -37,6 +37,7 @@
     ~/.config/aws: config/aws
     ~/.config/azure: config/azure
     ~/.config/codex/.gitignore: config/codex/.gitignore
+    ~/.config/codex/config.toml: config/codex/config.toml
     ~/.config/docker: config/docker
     ~/.config/efm-langserver: config/efm-langserver
     ~/.config/gcloud: config/gcloud
