@@ -1,5 +1,10 @@
 # Arden
 
+## Team
+
+The middleware team is Kieran, Daniel Hadland, Kamil Zuzewicz and James
+Mackenzie.
+
 ## Jira
 
 Keep your own Jira tickets in step with the work so the team sees progress,
