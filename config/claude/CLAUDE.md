@@ -408,11 +408,6 @@ When the user says a feature is finished and asks to clean up:
 
 ### AWS
 
-#### CLI
-
-Run standard AWS CLI commands as `AWS_PROFILE=profile-name aws ...`, not
-through aws-vault.
-
 #### CDK
 
 Run AWS CDK commands through `aws-vault` to pass credentials:
