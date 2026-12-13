@@ -534,8 +534,7 @@ Commit, push, stop. Do not deploy to dev unless asked - offer, do not act.
 
 When work on a ticket starts, reaches review, or merges, move its card on the
 project board in the same step, without being asked, and read the status
-back. A ticket whose merged pull request says "Part of" stays open until its
-remaining work lands.
+back. Move only tickets assigned to the user.
 
 The client's CLAUDE.md names the status for each moment; where it does not,
 read the board's columns and ask which fits.

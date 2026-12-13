@@ -7,11 +7,9 @@ Mackenzie.
 
 ## Jira
 
-Keep your own Jira tickets in step with the work so the team sees progress,
-without asking: assign yourself and move to Work Started when work begins,
-"PR raised/updated" when the pull request is ready for review, and "Ready
-for End to End testing" when it merges. Field edits still need an explicit
-ask. Move only your own tickets.
+Statuses for the three moments: Work Started (assign yourself too),
+"PR raised/updated" at review, and "Ready for End to End testing" on
+merge. Field edits still need an explicit ask.
 
 MW tickets move one status at a time; Jira refuses a jump. In order:
 
