@@ -13,6 +13,11 @@ When several changes are on the table and one is approved, ask whether the
 approval covers the others before making them - even when they touch the same
 file and are already worked out. Sometimes it does; do not assume either way.
 
+
+### Spikes
+
+A spike's findings go in the comment that closes its ticket.
+
 ### Answering
 
 Answer the question that was asked, then stop. A yes/no question gets yes or no
