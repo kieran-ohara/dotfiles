@@ -700,6 +700,12 @@ Use a positional argument for the comment body — there is no `--body` flag:
 j issue comment add ISSUE-KEY "comment text"
 ```
 
+- If `j issue comment add` hangs with the body as an argument, pass it as
+  a file: `--template <file> --no-input < /dev/null`.
+- A query cannot contain `ORDER BY`; use `--order-by`.
+- `j` cannot attach a file. Use Jira's REST API with `curl` and the same
+  credentials, never printing them.
+
 ### Bitbucket
 
 Repos hosted on Bitbucket (`origin` pointing at `bitbucket.org` or a Data
