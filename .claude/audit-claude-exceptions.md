@@ -24,3 +24,15 @@ repository and is too heavy for that.
 
 Stay global. `j` and `bkt` are machine-wide, so a second client on Jira or
 Bitbucket needs these rules too.
+
+## client/irkb/CLAUDE.md
+
+### Stacks
+
+The clean-up bullets stay. They work on one feature's stack; prune-branches
+sweeps the whole repository and is too heavy for that.
+
+### `specs/` belongs to spec-kit
+
+Stays always-on. It has to be in force before a note is written under
+`specs/`, which is when a `specs/**` rule would load.
