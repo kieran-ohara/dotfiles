@@ -290,6 +290,20 @@ The same restraint applies to changing an existing setup: do not swap runners,
 add a second one alongside the first, or restructure test layout because a
 different approach would suit the code better. Work within what exists, or ask.
 
+### Test against the real technology
+
+Anything that talks to a datastore or external service — Postgres, DynamoDB,
+OpenSearch, S3, a queue — is tested against the actual technology, using
+testcontainers or an equivalent local instance. Do not mock the repository and
+assert that a `jest.fn()` received the right arguments. That proves the caller's
+arguments and nothing else: a malformed query, an invalid update expression
+or a schema mismatch passes every mocked test and fails every real call.
+
+Exercise the named service through the API its callers will use, rather
+than driving the client directly from the test. The same applies to the
+deployed shape: prefer exercising the real handler, client, or query over a
+stand-in that merely resembles it.
+
 ## Git
 
 ### Git Commands

@@ -10,7 +10,7 @@ paths:
 
 # Testing
 
-### Never test the library's behaviour
+### Test the code we wrote
 
 A test must exercise code we wrote. A test whose assertion would still pass
 against an empty project — because the behaviour under test belongs to the
@@ -22,18 +22,10 @@ with no logic in it: there is no branch to cover and no function to call. Asking
 "does `z.string()` reject a number?" is asking whether Zod works.
 
 ```typescript
-// ❌ Worthless — these assert Zod's own semantics
+// ❌ Worthless — asserts Zod's own semantics, as would a test of nullable,
+// required or array behaviour
 it("accepts a number for low", () => {
   expect(Schema.safeParse([{ low: 400, high: 450 }]).success).toBe(true);
-});
-it("accepts a null low", () => {                    // z.number().nullable()
-  expect(Schema.safeParse([{ low: null }]).success).toBe(true);
-});
-it("rejects a missing required field", () => {      // required means required
-  expect(Schema.safeParse([{}]).success).toBe(false);
-});
-it("accepts two entries", () => {                   // z.array() holds elements
-  expect(Schema.parse([a, b])).toHaveLength(2);
 });
 
 // ✅ Worth keeping — asserts a DEFENSIVE SETTING whose removal breaks
@@ -71,13 +63,13 @@ is asserted.
 
 ### Prove a new test can fail
 
-Excluding library behaviour does not catch a test that cannot fail. After writing
-one, delete the clause it covers — the `.max()`, the refine, the prop, the
-guard — run it, and expect red. If it still passes, it is asserting a library's
-behaviour or the input never reaches the code under test. Do this before
-claiming a red/green cycle happened. Where a test counts calls, settle the work
-before asserting rather than putting `waitFor` on the count, which passes the
-moment the count is right and never sees it go wrong.
+A new test has to be seen going red. After writing one, delete the clause it
+covers — the `.max()`, the refine, the prop, the guard — run it, and expect
+red. If it still passes, it is asserting a library's behaviour or the input
+never reaches the code under test. Do this before claiming a red/green cycle
+happened. Where a test counts calls, settle the work before asserting rather
+than putting `waitFor` on the count, which passes the moment the count is
+right and never sees it go wrong.
 
 ### Set a test up where it can be read
 
@@ -104,8 +96,8 @@ parameterised over values it never branches on.
 
 A higher-level test that fails only when a lower-level one does is
 duplication; delete it. Check by breaking each rule in turn and recording
-which tests fail: a test that never fails alone goes, and a wire nothing
-catches gets one test.
+which tests go red: a test that never goes red alone fails the bar and goes,
+and a wire no test catches gets one.
 
 A further assertion about a flow an existing test already drives goes into
 that test, not into a sibling with the same setup. A variation earns its own
@@ -116,33 +108,18 @@ into that unit's test file. Once it has moved, drop any assertion about
 behaviour a dependency now owns (a toast timing out, a dismiss control) in
 favour of that dependency's own tests.
 
-### Test the real technology, never a mock of it
-
-Anything that talks to a datastore or external service — Postgres, DynamoDB,
-OpenSearch, S3, a queue — is tested against the actual technology, using
-testcontainers or an equivalent local instance. Do not mock the repository and
-assert that a `jest.fn()` received the right arguments. That proves the caller's
-arguments and nothing else: a malformed query, an invalid update expression
-or a schema mismatch passes every mocked test and fails every real call.
-
-Exercise the named service through the API its callers will use, rather
-than driving the client directly from the test. The same applies to the
-deployed shape: prefer exercising the real handler, client, or query over a
-stand-in that merely resembles it.
-
 ### Tests must stand alone
 
 Each test sets up everything it asserts on and shares no mutable state with any
 other test. No test may rely on a previous test having written a row, seeded a
-fixture, or left a client in a particular state. Ordering is not a contract — a
-test that passes only in sequence is testing the sequence.
+fixture, or left a client in a particular state.
 
 The check that catches this: run the test on its own (e.g. `jest -t '<name>'`).
 If it passes in the suite but fails alone, it is asserting another test's side
 effects. Where tests share a container or database, give each one its own key,
 row, or namespace rather than reusing an identifier.
 
-### Do not touch tests outside the work
+### Change only the tests the work breaks
 
 Change a test only when the work you were asked to do requires it: the behaviour
 it covers has changed, or your change breaks it.
@@ -165,7 +142,7 @@ A skeleton is a static placeholder with no behaviour of its own. Do not write a
 test for it or a Storybook story of it. Where its fit matters (e.g. it reserves
 room for a heading), check that by looking at the page it stands in for.
 
-### Find elements by test id, never by their copy
+### Find elements by test id or role
 
 In UI tests, locate elements with `data-testid` (`getByTestId`,
 `queryByTestId`, `within(scope).getByTestId(...)`). Do not find them by
