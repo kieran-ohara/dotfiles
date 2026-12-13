@@ -155,6 +155,10 @@ On a branch that already has a pull request, commit and push each accepted
 change as it is made rather than holding it locally - review happens on
 GitHub's diff, and the history gets squashed later. Push fast-forward.
 
+When handing pull requests to the user for review, mark them ready and move
+the issue to the Kanban board's **In review** column. A draft is for your own
+look before that, not a review request.
+
 ### Stacks
 
 After a push, leave a `gh stack`'s structure as it is, and offer a rebase or
