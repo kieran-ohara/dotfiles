@@ -60,6 +60,12 @@
       "mcp__1mcp-dev__context7_1mcp_resolve-library-id",
       "mcp__plugin_figma_figma__get_screenshot"
     ],
+    "ask": [
+      "Skill(specify:speckit-clarify)",
+      "Skill(specify:speckit-plan)",
+      "Skill(specify:speckit-tasks)",
+      "Skill(specify:speckit-implement)"
+    ],
     "deny": [
       "Bash(j --debug*)",
       "Bash(j * --debug*)"
