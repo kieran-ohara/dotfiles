@@ -65,16 +65,12 @@ reformat. Make two commits: the package, then the changeset.
 
 ### Commits
 
-Commits follow the team's style: the ticket number at the front of the
-subject, e.g. `MW-124: Add structured logging foundation`.
-
-Commit and push each on its own ask.
+Commit subjects and pull request titles start with the ticket key, e.g.
+`MW-124: Add structured logging foundation`.
 
 ### Opening a pull request
 
 - One pull request per ticket, targeting `develop`.
-- The ticket number always goes at the front of the title, e.g.
-  `MW-124: Add structured logging foundation`.
 - Say what the change does technically and, where it follows an existing
   package or pattern, only where it differs and a short why.
 
@@ -104,8 +100,7 @@ Use `bkt pr checks` and the deployments API for pipelines, and
 
 ### Rebasing
 
-Fast-forward local `develop` as under "Starting work", then rebase onto
-`origin/develop` and confirm the lockfile with a frozen install and validate.
+After a rebase, confirm the lockfile with a frozen install and validate.
 
 ### Merging
 

@@ -30,9 +30,8 @@ outside the change.
 
 Test one LLM call at a time, not a full agent pipeline end-to-end: a failure
 points directly to the broken component, and a test costs 1 LLM call against
-10+.
-
-- Test properties, not exact values - LLM outputs are non-deterministic
+10+. Assert properties of the output rather than exact values, since LLM
+output is non-deterministic.
 
 ## Spec-kit
 
@@ -48,8 +47,8 @@ makes them look like a feature that was specified.
 
 ### Commits
 
-Write plain, descriptive commit messages. Never use Conventional Commits or
-any other prefix convention (`feat:`, `fix:`, `chore:`, `refactor:`).
+Write plain, descriptive commit messages that start with the verb, e.g.
+`Add stack clean-up to the audit skill`.
 
 ### Pull requests
 
@@ -62,7 +61,8 @@ change - ahead of the summary of what was done.
 
 On a branch that already has a pull request, commit and push each accepted
 change as it is made rather than holding it locally - review happens on
-GitHub's diff, and the history gets squashed later. Push fast-forward.
+GitHub's diff, and the history gets squashed later. Push each commit on top
+of the branch's last push, so the pull request never needs a force-push.
 
 ### Ticket status
 

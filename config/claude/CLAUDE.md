@@ -4,7 +4,7 @@
 
 When the user interjects a different task mid-workflow, the original workflow is
 on hold once the interjection is done. Report what was done, say what the paused
-workflow's next step would be, and wait for an explicit go-ahead. "X first" does
+workflow's next step would be, and wait for the user's say-so. "X first" does
 not mean "then carry on".
 
 ### One approval covers one change
@@ -31,10 +31,10 @@ skill step was skipped.
 ### Commenting as the user
 
 Never post a comment, reply or review as the user on Jira, Bitbucket, GitHub,
-Slack or any other service without their explicit permission for that specific
-comment. Writing the text is fine and often useful; posting it is not. When a
-comment seems warranted, show the draft and ask - "want me to post this?" - and
-post only on a clear yes. Permission to post one comment does not carry over to
+Slack or any other service without their say-so for that specific comment.
+Writing the text is fine and often useful; posting it is not. When a comment
+seems warranted, show the draft and ask - "want me to post this?" - and post
+only on a clear yes. Permission to post one comment does not carry over to
 the next. Editing a pull request's own title or description, transitioning a
 ticket or merging a pull request the user asked to merge are not comments and
 are not covered by this rule.
@@ -144,7 +144,6 @@ Before writing a helper:
 
 - Find the seam the specification or the existing ports already name, and
   implement that rather than inventing something beside it.
-- Name methods for what a caller does, not for what the code does internally.
 - Keep third-party client APIs (SDKs, query DSLs, ORMs) behind that seam, so
   nothing outside it is shaped by the library.
 - Ship production surface - public methods, exported types, repository or
@@ -221,14 +220,10 @@ fine.
   over a bare `10` with a comment beside it, and do not then comment the
   constant: a comment that restates its name is narration. Put the meaning in
   the name, not in a comment above it.
-- Describe business logic in the tests, not in implementation comments.
-  Implementation comments carry surprises only. The behaviour itself — the
-  rules, the cases, the worked examples — belongs in the tests that describe
-  it, because a test is executable and cannot go stale silently, whereas a comment restating the same rule is a second copy of the
-  spec that will drift from it unnoticed. Where a rule needs explaining,
-  explain it in the test that pins it, and name the test so the rule reads from
-  the runner's output. A paragraph above a function describing how the logic
-  behaves is a sign the test names are not doing their job.
+- Put business logic - the rules, the cases, the worked examples - in the
+  tests that pin it, and name each test so the rule reads from the runner's
+  output. A test cannot go stale silently; a comment restating the rule
+  drifts from it unnoticed.
 
 ### Use a config value exactly as given
 
@@ -265,7 +260,7 @@ fix the data and constrain it rather than coding around it.
 If a repo or package has no test runner, no test files, or only a placeholder
 script (e.g. `"test": "echo \"Error: no test specified\" && exit 1"`), stop and
 say so: state that the code is untestable as it stands, what adding a runner
-would involve, and ask for explicit instruction before doing it. Adding a
+would involve, and wait for the user's say-so before doing it. Adding a
 runner is its own piece of work with its own consequences — dependencies, CI
 changes, a second tool for the team to learn — and it is the user's call, not
 a prerequisite to be quietly satisfied on the way to something else.
@@ -340,8 +335,7 @@ A pull request going up is the moment other people get asked to look at it,
 and the user decides when that happens. So when they ask for a pull request,
 open it as a draft: that gives them a diff and a description to review on
 their own before anyone else is invited, and they mark it ready when they are
-happy. Open it ready-for-review only when they say so. One "raise the PR"
-covers that pull request only, not the next piece of work.
+happy. Open it ready-for-review only on their say-so.
 
 ### Ticket status
 
@@ -529,13 +523,6 @@ remotes.
 - The first `bkt` call sometimes times out; a retry works.
 - When the login expires and its refresh is rejected, run
   `bkt auth login --web`. It can time out once and work on the second try.
-
-### Node.js Package Managers
-
-If tools like `yarn` or `pnpm` are not available in PATH:
-1. Check `package.json` for a `packageManager` field
-2. If present, use `corepack enable` to activate the specified package manager
-3. Then run the required package manager commands
 
 ### Shell
 
