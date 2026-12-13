@@ -13,11 +13,6 @@ When several changes are on the table and one is approved, ask whether the
 approval covers the others before making them - even when they touch the same
 file and are already worked out. Sometimes it does; do not assume either way.
 
-
-### Spikes
-
-A spike's findings go in the comment that closes its ticket.
-
 ### Answering
 
 Answer the question that was asked, then stop. A yes/no question gets yes or no
@@ -90,13 +85,7 @@ generically: the env var a CLI reads, "needs AWS credentials", "the
 operator's record". How this machine meets it - local profile names, personal
 file paths, per-developer env values, which vault or MCP, which credential
 wrapper, where the operator keeps their notes - varies by machine and means
-nothing to the next reader, so it goes in project memory.
-
-The same goes for the operator's working notes themselves. A skill never cites
-them - no "Round 4 Batch B6", no figures that only make sense inside a note. The
-reader of the skill does not have that context. State the kind of decision and
-let the register hold the ruling.
-
+nothing to the next reader, so it goes in the client's CLAUDE.md in dotfiles.
 ### References
 
 Say what a reference means in words, so the reader never has to follow it to
@@ -158,11 +147,12 @@ Before writing a helper:
 - Name methods for what a caller does, not for what the code does internally.
 - Keep third-party client APIs (SDKs, query DSLs, ORMs) behind that seam, so
   nothing outside it is shaped by the library.
-- Never ship production surface with no caller. If the only consumer is a test,
-  either build the real consumer in the same change or do not build it yet.
-  A method that exists purely so a test can observe internal state is not a
-  consumer; verify the behaviour through the real seam instead (e.g. query
-  the datastore directly).
+- Ship production surface - public methods, exported types, repository or
+  service functions, config, routes, endpoints - only with a real caller. If
+  the only consumer is a test, either build the real consumer in the same
+  change or do not build it yet. A method that exists purely so a test can
+  observe internal state is not a consumer; verify the behaviour through the
+  real seam instead (e.g. query the datastore directly).
 
 #### The file structure is the smell test
 
@@ -220,7 +210,7 @@ fine.
 
 - Add function documentation (JSDoc, docstrings, etc.) only where that
   convention already exists in the codebase.
-- **Design rationale belongs in the commit message and the pull request**, not
+- Design rationale belongs in the commit message and the pull request, not
   above every member. The code explains what the system does now; the history
   explains why it came to be that way. Do not editorialise in source about
   alternatives considered, what another service does differently, or why an
@@ -231,10 +221,10 @@ fine.
   over a bare `10` with a comment beside it, and do not then comment the
   constant: a comment that restates its name is narration. Put the meaning in
   the name, not in a comment above it.
-- **Describe business logic in the tests, not in implementation comments.**
+- Describe business logic in the tests, not in implementation comments.
   Implementation comments carry surprises only. The behaviour itself — the
-  rules, the cases, the worked examples — belongs in the tests that describe it, because a test is executable and cannot go stale
-  silently, whereas a comment restating the same rule is a second copy of the
+  rules, the cases, the worked examples — belongs in the tests that describe
+  it, because a test is executable and cannot go stale silently, whereas a comment restating the same rule is a second copy of the
   spec that will drift from it unnoticed. Where a rule needs explaining,
   explain it in the test that pins it, and name the test so the rule reads from
   the runner's output. A paragraph above a function describing how the logic
@@ -252,7 +242,7 @@ fact.
 
 ### Use Test Driven Development (TDD)
 
-Code should be delivered using the Test Driven Development approach:
+Deliver code test-first:
 
 0. Before writing a test, consider its utility: what real behaviour does it
    verify? If the only thing left under test is trivial orchestration, skip
@@ -262,7 +252,6 @@ Code should be delivered using the Test Driven Development approach:
 3. Implement minimal code to make that test pass
 4. Run the test to confirm it passes
 5. Move to the next test
-6. Suggest refactoring opportunities when appropriate
 
 ### Do not cover a state the system cannot reach
 
@@ -271,24 +260,15 @@ producer - schemas, ingest, constraints - and, where a datastore is involved,
 count the rows. If nothing can produce it, drop the branch. If old data can,
 fix the data and constrain it rather than coding around it.
 
-### Use the test setup the codebase already has
+### A codebase with no test runner
 
-TDD is followed using the established test patterns of the codebase — its
-runner, its config, its file naming, its directory layout. Match what is there.
-
-Do not introduce test infrastructure into a codebase that has none. If a repo or
-package has no test runner, no test files, or only a placeholder script (e.g.
-`"test": "echo \"Error: no test specified\" && exit 1"`), that is not an
-invitation to add one. Stop and say so: state that the code is untestable as it
-stands, what adding a runner would involve, and ask for explicit instruction
-before doing it. Adding a runner is its own piece of work with its own
-consequences — dependencies, CI changes, a second tool for the team to learn —
-and it is the user's call, not a prerequisite to be quietly satisfied on the way
-to something else.
-
-The same restraint applies to changing an existing setup: do not swap runners,
-add a second one alongside the first, or restructure test layout because a
-different approach would suit the code better. Work within what exists, or ask.
+If a repo or package has no test runner, no test files, or only a placeholder
+script (e.g. `"test": "echo \"Error: no test specified\" && exit 1"`), stop and
+say so: state that the code is untestable as it stands, what adding a runner
+would involve, and ask for explicit instruction before doing it. Adding a
+runner is its own piece of work with its own consequences — dependencies, CI
+changes, a second tool for the team to learn — and it is the user's call, not
+a prerequisite to be quietly satisfied on the way to something else.
 
 ### Test against the real technology
 
@@ -352,9 +332,9 @@ When a lockfile (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`) has merge o
 
 ### Raising Pull Requests
 
-Open a pull request only when the user asks for one. When the work is
-finished, the branch pushed or a ticket's status changed, say the branch is
-ready.
+Open a pull request only when the user asks for one, and deploy only when
+asked. When the work is finished, the branch pushed or a ticket's status
+changed, say the branch is ready and offer the next step.
 
 A pull request going up is the moment other people get asked to look at it,
 and the user decides when that happens. So when they ask for a pull request,
@@ -362,10 +342,6 @@ open it as a draft: that gives them a diff and a description to review on
 their own before anyone else is invited, and they mark it ready when they are
 happy. Open it ready-for-review only when they say so. One "raise the PR"
 covers that pull request only, not the next piece of work.
-
-### After the push
-
-Commit, push, stop. Do not deploy to dev unless asked - offer, do not act.
 
 ### Ticket status
 
@@ -379,17 +355,14 @@ read the board's columns and ask which fits.
 ### Pull Request Descriptions
 
 A description holds a brief summary of what was done and, where relevant,
-what was left out and why. Everything else is the diff's: which files changed,
-how the change was verified, and the pipeline or CI - its state, changes to
-it, what it needs set up. Add any of those only when asked.
+what was left out and why. Unless asked, leave out which files changed, how the
+change was verified, and the pipeline or CI - its state, changes to it, what it
+needs set up.
 
 ### Pull Request Reviews
 
-When reviewing a pull request - or your own changes before opening one - flag
-production surface that has no caller (YAGNI): public methods, exported types,
-repository/service functions, config, routes, or endpoints exercised only by
-tests, or by nothing at all. It is deleted, or
-deferred until a real consumer exists.
+When reviewing a pull request, or your own changes before opening one, flag
+production surface with no caller (YAGNI) for deletion or deferral.
 
 ### Cleaning up worktrees
 
@@ -425,20 +398,6 @@ Before deploying a branch anywhere others use, check how far its base is behind
 the trunk. A stale branch does not just add its own change - it reverts every
 commit the trunk has gained, in every package it deploys. Rebase first, then
 deploy.
-
-#### Verifying a deployment
-
-A CDK deploy that reports `UPDATE_COMPLETE` / `CREATE_COMPLETE` (the `✅` line)
-has shipped the code. Do not download or grep the deployed Lambda bundle to
-"confirm" the new code is present — a completed deploy is the confirmation.
-(Provided the artifact was built fresh: always let the build run before
-deploying, or run the package's own `build` before a direct `cdk deploy`.
-Never deploy a stale pre-built bundle; that, not the deploy status, is what
-makes people distrust it.)
-
-To verify a deployment, exercise the deployed behaviour and observe the
-result: invoke the function or publish the triggering event, then check the
-output/logs/traces (e.g. Langfuse).
 
 #### Lambda
 
@@ -574,15 +533,12 @@ If tools like `yarn` or `pnpm` are not available in PATH:
 2. If present, use `corepack enable` to activate the specified package manager
 3. Then run the required package manager commands
 
-In a monorepo, use the package manager's workspace flag to run commands in the context of a specific package. Never hack together paths to binaries in `node_modules/.bin/`.
-
-This ensures the command runs with the correct working directory, PATH, and dependency resolution for that package.
-
 ### Shell
 
 - Run commands from the repo root using relative or absolute paths - tests,
   builds, linting, formatting, package managers and git alike - rather than
-  `cd`-ing into a subdirectory.
+  `cd`-ing into a subdirectory. In a monorepo, reach a package through the
+  package manager's workspace flag rather than a path into `node_modules/.bin/`.
 - Use `cd` only to get back to the repo root, or as a last resort when a tool
   genuinely requires a specific directory.
 
@@ -594,5 +550,4 @@ install poppler via Homebrew or `apt`.
 
 ### Mochi Cards
 
-When creating Mochi cards:
-- Add tags only when explicitly asked to
+Add tags to Mochi cards only when asked.

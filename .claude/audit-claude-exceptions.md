@@ -5,6 +5,11 @@ reason.
 
 ## config/claude/CLAUDE.md
 
+### Work stores
+
+Stays global. Any session may need a client's history, and the one-writer
+guard has to be in force before a session writes to the vault.
+
 ### Lambda
 
 Stays always-on. Handler files share no common path and no skill is invoked

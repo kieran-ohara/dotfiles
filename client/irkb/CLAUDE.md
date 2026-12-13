@@ -19,10 +19,11 @@ file list does not.
 ### Fix it in the change that owns it
 
 When a change already touches a piece of code and that code has a problem
-worth fixing, fix it there. Do not defer it to a follow-up ticket to keep the
-diff small or to protect a reviewer's time: these repos are worked solo, so
-the separate review that deferral buys does not exist. Raise a ticket only
-for work that genuinely sits outside the change.
+worth fixing, fix it there, in the same pull request as its own commit. Do
+not defer it to a follow-up ticket to keep the diff small or to protect a
+reviewer's time: these repos are worked solo, so the separate review that
+deferral buys does not exist. Raise a ticket only for work that genuinely sits
+outside the change.
 
 ### Single-step evals
 
@@ -155,13 +156,14 @@ On a branch that already has a pull request, commit and push each accepted
 change as it is made rather than holding it locally - review happens on
 GitHub's diff, and the history gets squashed later. Push fast-forward.
 
-When handing pull requests to the user for review, mark them ready. A draft is
-for your own look before that, not a review request.
-
 ### Ticket status
 
 The board is the Kanban project. Statuses for the three moments: In progress
 when work starts, In review at review, and Done on merge.
+
+### Spikes
+
+A spike's findings go in the comment that closes its ticket.
 
 ### Stacks
 
