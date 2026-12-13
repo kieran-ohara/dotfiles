@@ -158,6 +158,10 @@ GitHub's diff, and the history gets squashed later. Push fast-forward.
 When handing pull requests to the user for review, mark them ready. A draft is
 for your own look before that, not a review request.
 
+### Ticket status
+
+The board is the Kanban project. Statuses for the three moments: In progress
+when work starts, In review at review, and Done on merge.
 
 ### Stacks
 
