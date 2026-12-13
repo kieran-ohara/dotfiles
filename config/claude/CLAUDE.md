@@ -57,6 +57,20 @@ other and dies with it. Durable guidance belongs in a CLAUDE.md, not memory;
 memory is for facts that are genuinely local and perishable. Hoisting out of
 memory is a move, not a copy: delete the file and its `MEMORY.md` line.
 
+### Work stores
+
+Records of a client's work are stored in Obsidian under `Work/<client>/`:
+
+- `Chat Transcripts/<chat>.md` - a running transcript of one team chat.
+- `Daily Timeline/<day>.md` - every chat message, meeting, pull request
+  event and engineering log entry for the day.
+- `Engineering Log/<day>.md` - blockers, deploys run by hand and work that
+  left no output.
+- `End Of Day/<day>.md` - the end-of-day note.
+
+`<day>` is `YYYY-MM-DD`. Each store has one writer. Every other session
+reads it and never writes to it.
+
 ### Editing a CLAUDE.md
 
 Do not edit any CLAUDE.md as a side effect of other work. If an edit seems
