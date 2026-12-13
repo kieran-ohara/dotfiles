@@ -515,6 +515,10 @@ remotes.
 
 - There is no `--head` / branch filter on `bkt pr list`. List and grep for the
   branch name instead.
+- `bkt pr list --mine --json` ignores `--state`, so read `.state` from the
+  JSON.
+- An empty listing can be a failed call; check the call succeeded before
+  reporting that there are none.
 - `bkt pr create` defaults the target to the remote's default branch. Where
   a team integrates into a branch other than the default (e.g. `develop`), pass
   `--target` explicitly rather than relying on the default.

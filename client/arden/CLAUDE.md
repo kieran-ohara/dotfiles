@@ -2,8 +2,10 @@
 
 ## Team
 
-The middleware team is Kieran, Daniel Hadland, Kamil Zuzewicz and James
-Mackenzie.
+The middleware team is Kieran (the user), Daniel Hadland
+(`{082003c8-1556-439e-8b67-70753da031f8}`), Kamil Zuzewicz
+(`{f2cae495-d9dc-4b71-92ad-71f24048b82c}`) and James Mackenzie
+(`{6ee85a09-dd4e-45ec-88ed-17e16ffea2ab}`).
 
 ## Jira
 
@@ -31,8 +33,8 @@ link to it as a comment.
 
 ### Before taking a ticket
 
-- Before taking a ticket, check Jira, the branches on origin, `bkt pr list`
-  and the team chats for an owner. Skip a ticket someone else has a branch
+- Check Jira, the branches on origin, `bkt pr list` and the team chats
+  (`Work/Arden/Chat Transcripts/`) for an owner. Skip a ticket someone else has a branch
   or pull request for.
 - A change with no ticket is made only on the user's say-so, and its pull
   request is opened as they direct.
@@ -80,37 +82,34 @@ Commit and push each on its own ask.
 
 Add the reviewers with `bkt pr edit --reviewer`, then `bkt pr publish`, then
 confirm with `bkt pr view --json`. The usual reviewers for schema pull
-requests are Daniel Hadland (`{082003c8-1556-439e-8b67-70753da031f8}`),
-Kamil Zuzewicz (`{f2cae495-d9dc-4b71-92ad-71f24048b82c}`) and James
-Mackenzie (`{6ee85a09-dd4e-45ec-88ed-17e16ffea2ab}`). One approval is
-enough for a schema pull request.
+requests are the rest of the team. One approval is enough.
 
 ### Status
 
-`bkt pr list --mine --json` ignores `--state`, so read `.state` from the
-JSON. Use `bkt pr checks` and the deployments API for pipelines, and
-`bkt pr view <id>` where the number is known. An empty listing can be a
-failed call; check before reporting that there are none.
+Use `bkt pr checks` and the deployments API for pipelines, and
+`bkt pr view <id>` where the number is known.
 
 ### Review comments
 
-Read them with `bkt pr comments --json`. "Changes requested" carries no
-text, so read the reviewer's comments and the chat thread to see what was
-asked. Check a reviewer's claim against the repo first and cite the source.
-A design argument gets a short reply; a real gap gets a fix. Post an
-approved reply as a child of the comment and check it landed in the right
-thread. After a fix, update the description so it does not go stale. Answer
-a reviewer's request for follow-up work with a ticket, not a `TODO` comment.
+- Read them with `bkt pr comments --json`. "Changes requested" carries no
+  text, so read the reviewer's comments and the chat thread to see what was
+  asked.
+- Check a reviewer's claim against the repo first and cite the source.
+- A design argument gets a short reply; a real gap gets a fix.
+- Post an approved reply as a child of the comment and check it landed in
+  the right thread.
+- After a fix, update the description so it does not go stale.
+- Answer a reviewer's request for follow-up work with a ticket, not a `TODO`
+  comment.
 
 ### Rebasing
 
-Fast-forward local `develop` as under "Starting work", then rebase as usual
-and confirm the lockfile with a frozen install and validate.
+Fast-forward local `develop` as under "Starting work", then rebase onto
+`origin/develop` and confirm the lockfile with a frozen install and validate.
 
 ### Merging
 
-Only when asked: `bkt pr merge`. Merge past a reviewer's change request only
-when the user says so.
+Merge past a reviewer's change request only when the user says so.
 
 After a merge, confirm the branch is gone from origin.
 
@@ -128,8 +127,7 @@ The release step runs in two ways:
   on that branch and reaches `main` at the next merge.
 
 Because the publish is staged, check the registry before treating a release
-as live. Starting a release publishes for every consumer, so it waits for the
-user's say-so.
+as live.
 
 A pull request that depends on a package still staged on npm fails its
 pipeline at validate. That is expected and needs no code change.

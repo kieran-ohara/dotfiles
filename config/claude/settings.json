@@ -64,7 +64,9 @@
       "Skill(specify:speckit-clarify)",
       "Skill(specify:speckit-plan)",
       "Skill(specify:speckit-tasks)",
-      "Skill(specify:speckit-implement)"
+      "Skill(specify:speckit-implement)",
+      "Bash(bkt pr merge *)",
+      "Bash(bkt pipeline run *)"
     ],
     "deny": [
       "Bash(j --debug*)",
