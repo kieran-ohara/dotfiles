@@ -707,6 +707,13 @@ remotes.
 - `bkt pr create` defaults the target to the remote's default branch. Where
   a team integrates into a branch other than the default (e.g. `develop`), pass
   `--target` explicitly rather than relying on the default.
+- `bkt api --jq` needs `--json` as well.
+- `bkt pipeline logs <n>` returns 404 without a step. Take the step's uuid
+  from `bkt pipeline view` and pass `--step`.
+- The checks output gives null statuses while a pipeline is pending.
+- The first `bkt` call sometimes times out; a retry works.
+- When the login expires and its refresh is rejected, run
+  `bkt auth login --web`. It can time out once and work on the second try.
 
 ### Node.js Package Managers
 
