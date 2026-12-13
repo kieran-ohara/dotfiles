@@ -1,0 +1,19 @@
+#!/bin/bash -e
+
+# The login, chosen model and sessions live in HERMES_HOME, which is mounted
+# from the host so they survive the container being thrown away. The OAuth
+# logins are device-code flows: open the printed URL on the host and enter the
+# code, nothing needs to call back into the container.
+
+hermes_home="${XDG_CONFIG_HOME:-$HOME/.config}/hermes"
+mkdir -p "$hermes_home"
+
+tty_flag=""
+[ -t 0 ] && tty_flag="-t"
+
+docker run --rm -i $tty_flag \
+  -e HERMES_HOME=/hermes \
+  -v "$hermes_home":/hermes \
+  -v "$(pwd)":/workdir \
+  -w /workdir \
+  kieranbamforth/hermes:latest "$@"
