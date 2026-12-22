@@ -596,6 +596,12 @@ remotes.
 - The first `bkt` call sometimes times out; a retry works.
 - When the login expires and its refresh is rejected, run
   `bkt auth login --web`. It can time out once and work on the second try.
+- `bkt` cannot rerun a pull request's pipeline. Start one with
+  `bkt api /repositories/<ws>/<repo>/pipelines/ -X POST` and a
+  `pipeline_pullrequest_target` body naming the pull request, source,
+  destination and head commit.
+- The API's `stopPipeline` leaves a HALTED run untouched. Give the user the
+  run's link to stop it in the UI instead.
 
 ### Shell
 
