@@ -25,6 +25,16 @@ repository and is too heavy for that.
 Stay global. `j` and `bkt` are machine-wide, so a second client on Jira or
 Bitbucket needs these rules too.
 
+### Build one feature at a time
+
+Stays. The case for deleting it rests on guidance alone, with no sign the
+sprawl it guards against has stopped happening.
+
+### Pull Request Reviews
+
+Stays separate from "Express intent". Writing code with a real caller and
+flagging uncalled surface in a review are different tasks.
+
 ## client/irkb/CLAUDE.md
 
 ### Stacks
@@ -36,3 +46,15 @@ sweeps the whole repository and is too heavy for that.
 
 Stays always-on. It has to be in force before a note is written under
 `specs/`, which is when a `specs/**` rule would load.
+
+### Star ratification
+
+Stays always-on. Its `env -u` and `aws-vault` traps silently hit the wrong
+environment, so they must be in force whenever a ratify skill runs.
+
+## client/arden/CLAUDE.md
+
+### Canonical model releases
+
+Stays in the client file. Moving it into `arden-canonical-model` means a
+CLAUDE.md the team reviews and maintains, which 17 lines do not justify.
