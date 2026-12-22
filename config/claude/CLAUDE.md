@@ -561,6 +561,14 @@ j issue comment add ISSUE-KEY "comment text"
 - `j` cannot attach a file. Use Jira's REST API with `curl` and the same
   credentials, never printing them.
 
+`j` reads its API token from a 1Password Environments `.env`, a pipe that
+1Password fills only while it is serving. When it isn't, `j` sends a stale
+token and Jira treats the call as anonymous: every issue 404s and every
+search comes back empty. `j me` still looks fine, because it only prints the
+configured login. A 404 on a ticket that exists means 1Password, not the
+ticket; `orca jira` reads and writes tickets in the meantime. Never read
+`j`'s config file or run `j --debug`: both expose the token.
+
 ### Bitbucket
 
 Repos hosted on Bitbucket (`origin` pointing at `bitbucket.org` or a Data
