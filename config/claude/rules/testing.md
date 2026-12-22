@@ -122,7 +122,8 @@ and a wire no test catches gets one.
 
 A further assertion about a flow an existing test already drives goes into
 that test, not into a sibling with the same setup. A variation earns its own
-test only where its setup differs.
+test only where its setup differs. Tests whose setup and assertions differ only
+by a value fold into one `it.each` over that value.
 
 When code moves to another unit, its tests move with it in the same change,
 into that unit's test file. Once it has moved, drop any assertion about
