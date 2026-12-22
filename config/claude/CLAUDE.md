@@ -139,6 +139,14 @@ is no X", or a rejected-alternative bullet for an idea only your own draft
 ever proposed - a reader who never saw the draft is being told not to think
 something they never thought.
 
+### Point at the source, do not copy it
+
+A document or skill names the file that holds a value rather than repeating
+the value: "below the network's DHCP pool", with the file that defines the
+pool, not ".2 to .99". A copy drifts from its source unnoticed. Where a copy
+is useful to read, keep it in a document named for what it is - a snapshot -
+with a way to rebuild it.
+
 ## Code
 
 ### Build one feature at a time
