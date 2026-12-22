@@ -32,3 +32,32 @@ The standalone run writes to the same `<hash>` the 1mcp child reads, so no
 config changes are needed. Bumping `mcp-remote` in `config/mise/config.toml`
 starts a fresh `mcp-remote-<version>` directory, so expect every OAuth server
 to need this after an upgrade.
+
+## The consent page will not open
+
+When approving ends on "Safari can't open the page", mcp-remote's callback
+listener is gone. Each run picks a random port, registers
+`http://localhost:<port>/oauth/callback` as the redirect, and listens only
+for that one flow. A stale `~/.mcp-auth/mcp-remote-<version>/*_lock.json`,
+whose pid is no longer alive, pins an old port:
+
+```bash
+cat ~/.mcp-auth/mcp-remote-*/*_lock.json      # pid and port
+ps -p <pid>
+lsof -nP -iTCP:<port> -sTCP:LISTEN
+```
+
+Delete the stale lock file, and its `_client_info.json` where the dead port
+is baked into the redirect, then re-authorise from a shell as above.
+
+## A server connects but its tools fail
+
+1mcp gives a stdio child only a safe subset of its environment (`PATH`,
+`HOME`, …), not the secrets `op run` loaded. A server that needs one sets
+`inheritParentEnv: true` on its entry in `mcp.json`, optionally narrowed by
+an `envFilter` list. Two substitutions look as if they work and pass the
+literal placeholder instead, with no warning:
+
+- `${VAR}` in `args` or `command` resolves against the safe subset only.
+- `env: { X: "${X}" }` refers to itself: the key shadows the variable it
+  names.
