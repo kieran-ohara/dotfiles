@@ -88,8 +88,8 @@ own.
 
 A stack reaches production when it merges. Build and check every layer against
 dev, and leave production steps, such as applying a migration to the
-production database, for the user to do once at merge. A layer is never held
-back waiting for one.
+production database, for the user to do once at merge. Each layer merges once
+it is green on dev.
 
 After a push, leave a `gh stack`'s structure as it is, and offer a rebase or
 reorder rather than making one. If a change logically belongs on another
