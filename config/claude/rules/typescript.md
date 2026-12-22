@@ -7,6 +7,8 @@ paths:
 # TypeScript
 
 - Use static imports only, not dynamic imports (`import()`)
+- Use braces for every control structure (`if`, `for`, `while`), never the
+  single-statement form.
 
 ## Type Safety
 

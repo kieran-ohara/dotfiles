@@ -209,21 +209,6 @@ complexity, propose removing it rather than tuning it. Removal usually takes
 the scaffolding it required with it: the constraints, the comments and the
 tests that existed only to serve it.
 
-### Control Structures
-
-Use braces for every control structure (if, for, while, etc.), never the
-shorthand syntax:
-
-```typescript
-// ❌ Bad
-if (condition) statement
-
-// ✅ Good
-if (condition) {
-  statement
-}
-```
-
 ### Code Comments
 
 A comment carries a *surprise*: something without which a reader would be
