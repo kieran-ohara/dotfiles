@@ -108,3 +108,31 @@ When cleaning up a finished feature:
   `git branch -d`'s merged-check refuses them.
 - Remote branches are usually auto-deleted on merge; confirm with
   `git ls-remote --heads origin '<pattern>'` before assuming they linger.
+
+## Star ratification
+
+The ratify skills (`ratify-candidate-terms`, `ratify-candidate-roles`,
+`ratify-candidate-sectors`) need a connection string, AWS credentials for the
+same environment, and the operator's ratification record. On this machine:
+
+- **Ratification record**: Obsidian notes, read and written through the
+  Obsidian MCP.
+  - Roles: `Work/irkb.me/app-kit/Star/Ratify/Roles/Role Taxonomy - Ratification Round N.md`
+  - Technologies: `Work/irkb.me/app-kit/Star/Ratify/Terms/Technology Taxonomy - Ratification Round N.md`
+  - Sectors: `Work/irkb.me/app-kit/Star/Ratify/Sectors/Sector Taxonomy - Ratification Round N.md`
+- **Connection string**: from 1Password Environments through the 1Password
+  MCP: `authenticate`, `list_environments` ("Star Dev", "Star Production"),
+  then `create_local_env_file` into the scratchpad. An empty
+  `list_environments` means the MCP is bound to the wrong 1Password account:
+  restart the 1mcp daemon and re-authenticate rather than fall back to raw
+  secrets. Delete the file and its registration at session end. Dev is also
+  reachable through the CLIs' own SSM lookup under the `development` profile.
+- **Run the CLIs as `env -u TECH_EXTRACTOR_DB_CONNECTION_STRING … npx tsx
+  --env-file=<file>`.** The shell already exports the dev connection string,
+  and `--env-file` only fills variables that are unset, so without `env -u` a
+  production file is ignored and the CLI writes to dev.
+- **Production sightings**: wrap the CLI in `aws-vault exec production -- …`;
+  the Node SDK cannot resolve a production SSO session itself and otherwise
+  reads dev's content bodies. An expired session opens an SSO page in the
+  browser, or fails with `InvalidGrantException`; refresh it with
+  `aws-vault clear production && aws-vault exec production -- true`.
