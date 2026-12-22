@@ -86,6 +86,14 @@ order, stack position and merge order are one number, not two sequences to
 reconcile. Do not infer an ordering rule from a past stack's merge
 timestamps.
 
+### Commit a spec before revising it
+
+Commit a spec-kit document before changing it again: after
+`/speckit-specify`, after each clarify session, after `/speckit-plan`, and
+before any revision asked for in review. The next change then shows as a diff
+in the working tree, so the reader reviews the change and not the whole file.
+One commit per iteration, with a subject that says what the iteration decided.
+
 ### Reviewing spec-driven work
 
 When reviewing a change that came out of a spec-kit workflow (a `specs/<n>/`
