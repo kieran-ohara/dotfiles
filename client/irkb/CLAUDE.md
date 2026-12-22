@@ -136,3 +136,21 @@ same environment, and the operator's ratification record. On this machine:
   reads dev's content bodies. An expired session opens an SSO page in the
   browser, or fails with `InvalidGrantException`; refresh it with
   `aws-vault clear production && aws-vault exec production -- true`.
+
+## Reviewing new tests (draft for a review-tests skill)
+
+Before a change's tests are committed, read each new test against the rest
+of the suite and keep it only if it earns its place:
+
+1. **Alike each other.** New tests whose setup and assertions differ only by
+   a value fold into one `it.each` over that value.
+2. **Covered above or below.** Find the tests of the unit that decides the
+   behaviour and of every unit it renders or calls. An assertion one of them
+   already makes goes; a parent asserts the wiring to its child (which one
+   rendered, a wrapper's test id), not the child's own output or copy.
+3. **Can it fail?** An assertion that TypeScript, a dependency or the
+   signature already guarantees, such as a property the parameter's type
+   cannot hold, never goes red and goes.
+4. **Only it fails.** For each test, name the code change that makes it, and
+   only it, go red. A test with no such change repeats another and goes.
+   Where the change can be made, make it and run the suite.
