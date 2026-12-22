@@ -91,20 +91,11 @@ Claude Desktop / Claude Code
 ```
 
 **Key files:**
-- `config/claude-desktop/claude_desktop_config.json` - Claude Desktop config
+- `config/claude-desktop/claude_desktop_config.json.tmpl` - Claude Desktop config
 - `config/1mcp/mcp.json` - 1mcp server configuration
-- `config/mise/config.toml` - MCP server dependencies (npm packages)
+- `config/mise/config.toml` - 1mcp and the stdio MCP servers, as npm packages
 - `config/zsh/.zshenv.secrets.tmpl` - Environment variable template
 - `os/macos/me.kieranbamforth.1mcp.plist` - Launch agent for 1mcp
-
-**Dependencies** are managed via mise in `config/mise/config.toml`:
-```toml
-"npm:@1mcp/agent" = "latest"
-"npm:@playwright/mcp" = "latest"
-"npm:@xeroapi/xero-mcp-server" = "latest"
-"npm:@mauricio.wolff/mcp-obsidian" = "latest"
-"npm:@fredrika/mcp-mochi" = "latest"
-```
 
 **Environment variables** use 1Password injection:
 1. Template at `config/zsh/.zshenv.secrets.tmpl` contains `op://` references
