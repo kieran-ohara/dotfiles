@@ -72,9 +72,10 @@ Adding a client:
    `link:` in `os/macos/install.conf.yaml`.
 3. Create a 1Password Environment and mount it at `~/src/<name>/.env`.
 
-`config/zsh/.zshenv.secrets.tmpl` remains on `op inject` deliberately: 1mcp
-needs those variables in the launch agent's environment at startup, which a
-directory-scoped `.env` cannot reach.
+Two secrets files sit outside this chain, because what reads them runs under
+no client root: `config/1mcp/.env.tmpl` for 1mcp (see below), and
+`config/zsh/.zshenv.secrets.tmpl`, which `./install` renders with `op inject`
+into `~/.zshenv.secrets` for every shell.
 
 ## MCP (Model Context Protocol) Configuration
 
@@ -94,13 +95,12 @@ Claude Desktop / Claude Code
 - `config/claude-desktop/claude_desktop_config.json.tmpl` - Claude Desktop config
 - `config/1mcp/mcp.json` - 1mcp server configuration
 - `config/mise/config.toml` - 1mcp and the stdio MCP servers, as npm packages
-- `config/zsh/.zshenv.secrets.tmpl` - Environment variable template
+- `config/1mcp/.env.tmpl` - `op://` references for the servers' secrets
 - `os/macos/me.kieranbamforth.1mcp.plist` - Launch agent for 1mcp
 
-**Environment variables** use 1Password injection:
-1. Template at `config/zsh/.zshenv.secrets.tmpl` contains `op://` references
-2. During install, `op inject` generates `~/.zshenv.secrets` with actual values
-3. Shell sources secrets, 1mcp passes them to stdio-based MCP servers
+The launch agent starts 1mcp under `op run --env-file` over `.env.tmpl`, so
+1mcp starts only while the 1Password app is running and unlocked. Otherwise
+`op` fails, launchd respawns it in a loop, and nothing listens on `:3050`.
 
 **Helper function:** `claudeaddmcp` adds MCP servers to Claude Code with built-in support for common servers.
 
