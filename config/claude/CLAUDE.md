@@ -108,6 +108,7 @@ A repo's test plan or runbook is its scenarios: what to do and what to
 expect. Name the kind of tool a step needs ("a temporary mailbox that can be
 read programmatically"), not the product or how to set it up; the product
 choice and credentials go in the client's CLAUDE.md.
+
 ### References
 
 Say what a reference means in words, so the reader never has to follow it to
@@ -197,6 +198,8 @@ about where it is used, and a type that merely mirrors another type is usually
 duplication rather than design. Where a translation is genuinely needed, it is
 private detail of the service that owns it — not exported surface a reader has
 to guess the purpose of.
+
+#### Use what the codebase already does
 
 Solve a problem with what the codebase already does. A mechanism it does not
 use anywhere - a manifest flag, a config key, a pattern - is a new convention,
