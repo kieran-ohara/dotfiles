@@ -270,7 +270,9 @@ Deliver code test-first:
 
 0. Before writing a test, consider its utility: what real behaviour does it
    verify? If the only thing left under test is trivial orchestration, skip
-   the test.
+   the test. Then find the tests of the unit that decides the behaviour and
+   of every unit it renders or calls; a new test asserts only what none of
+   them already do.
 1. Write one failing test first
 2. Run the test to confirm it fails
 3. Implement minimal code to make that test pass
