@@ -310,6 +310,13 @@ than driving the client directly from the test. The same applies to the
 deployed shape: prefer exercising the real handler, client, or query over a
 stand-in that merely resembles it.
 
+The real technology is for the code that talks to it: the repository or
+adapter. Logic that reaches a datastore only through a port whose
+implementation has its own container test is tested where it is decided,
+against a small in-memory implementation of that port. That is in effect a
+mocked repository, but one that answers lookups rather than recording calls.
+A container there proves nothing more.
+
 ## Git
 
 ### Git Commands
