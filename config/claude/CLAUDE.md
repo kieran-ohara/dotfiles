@@ -435,6 +435,25 @@ the trunk. A stale branch does not just add its own change - it reverts every
 commit the trunk has gained, in every package it deploys. Rebase first, then
 deploy.
 
+#### Verifying a deployment
+
+A CDK deploy that reports `UPDATE_COMPLETE` / `CREATE_COMPLETE` (the `✅` line)
+has shipped the code. Do not download or grep the deployed Lambda bundle to
+"confirm" the new code is present — a completed deploy is the confirmation.
+(Provided the artifact was built fresh: always let the build run before
+deploying, or run the package's own `build` before a direct `cdk deploy`.
+Never deploy a stale pre-built bundle; that, not the deploy status, is what
+makes people distrust it.)
+
+To verify a deployment, exercise the deployed behaviour and observe the
+result: invoke the function or publish the triggering event, then check the
+output/logs/traces (e.g. Langfuse).
+
+A question about what the deployed stack sends back - headers, redirects,
+caching - is answered on the deployed dev environment, not a local dev
+server. A local dev server and a production build behind a CDN can send
+different headers, so a local result is not like-for-like.
+
 #### Lambda
 
 In TypeScript projects, type Lambda handlers and events using `@types/aws-lambda` wherever applicable (e.g. `APIGatewayProxyHandler`, `SQSHandler`, `DynamoDBStreamHandler`, `ScheduledHandler`, `S3Handler`, `EventBridgeHandler`). If the package is not already a dev dependency, recommend adding it (`npm install -D @types/aws-lambda`) before writing the handler rather than hand-rolling types or using `any`.
