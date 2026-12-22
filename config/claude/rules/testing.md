@@ -53,6 +53,27 @@ SDK marshals a request, that the framework routes a path, that the date library
 adds a day, or that the ORM builds valid SQL for a query with no logic of ours
 in it.
 
+### Test against the real technology
+
+Anything that talks to a datastore or external service — Postgres, DynamoDB,
+OpenSearch, S3, a queue — is tested against the actual technology, using
+testcontainers or an equivalent local instance. Do not mock the repository and
+assert that a `jest.fn()` received the right arguments. That proves the caller's
+arguments and nothing else: a malformed query, an invalid update expression
+or a schema mismatch passes every mocked test and fails every real call.
+
+Exercise the named service through the API its callers will use, rather
+than driving the client directly from the test. The same applies to the
+deployed shape: prefer exercising the real handler, client, or query over a
+stand-in that merely resembles it.
+
+The real technology is for the code that talks to it: the repository or
+adapter. Logic that reaches a datastore only through a port whose
+implementation has its own container test is tested where it is decided,
+against a small in-memory implementation of that port. That is in effect a
+mocked repository, but one that answers lookups rather than recording calls.
+A container there proves nothing more.
+
 ### Write the expected value out
 
 Write a test's expected value literally - the URL, the string, the number -
