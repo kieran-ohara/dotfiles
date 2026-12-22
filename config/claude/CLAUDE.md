@@ -102,6 +102,11 @@ operator's record". How this machine meets it - local profile names, personal
 file paths, per-developer env values, which vault or MCP, which credential
 wrapper, where the operator keeps their notes - varies by machine and means
 nothing to the next reader, so it goes in the client's CLAUDE.md in dotfiles.
+
+A repo's test plan or runbook is its scenarios: what to do and what to
+expect. Name the kind of tool a step needs ("a temporary mailbox that can be
+read programmatically"), not the product or how to set it up; the product
+choice and credentials go in the client's CLAUDE.md.
 ### References
 
 Say what a reference means in words, so the reader never has to follow it to
