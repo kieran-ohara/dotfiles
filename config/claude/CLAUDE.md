@@ -37,7 +37,8 @@ work is split belong to the plan and the task list, not to me.
 ### Commenting as the user
 
 Never post a comment, reply or review as the user on Jira, Bitbucket, GitHub,
-Slack or any other service without their say-so for that specific comment.
+Slack or any other service without their say-so for that specific comment,
+or a standing say-so a client's CLAUDE.md names.
 Writing the text is fine and often useful; posting it is not. When a comment
 seems warranted, show the draft and ask - "want me to post this?" - and post
 only on a clear yes. Permission to post one comment does not carry over to
