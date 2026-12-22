@@ -52,10 +52,6 @@ Write plain, descriptive commit messages that start with the verb, e.g.
 
 ### Pull requests
 
-Check a pull request's scope against the remote base
-(`git diff origin/main...HEAD`, `gh pr view --json files`), never against
-local `main`.
-
 Open a pull request's description with a brief "why" - context for the
 change - ahead of the summary of what was done.
 

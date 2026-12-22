@@ -297,8 +297,9 @@ a prerequisite to be quietly satisfied on the way to something else.
   repo's integration branch), ask whether the work goes on a new branch or
   a worktree before the first edit - trunks are protected and nothing is
   pushed to them.
-- Cut a new branch from `origin/<trunk>`, not the local trunk, which is often
-  ahead with commits that would ride into the pull request.
+- Cut a new branch from, and check a pull request's scope against,
+  `origin/<trunk>` (`git diff origin/<trunk>...HEAD`), never the local trunk,
+  which is often ahead with commits that would ride into the pull request.
 - Ask before creating a worktree, as for a branch switch: say which branch it
   is for and where it will go. A worktree made unasked is one more checkout
   for the user to find and clean up later.
