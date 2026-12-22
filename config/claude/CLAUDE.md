@@ -580,6 +580,10 @@ remotes.
   branch name instead.
 - `bkt pr list --mine --json` ignores `--state`, so read `.state` from the
   JSON.
+- `bkt pr list` has no date or author filter, and a repo's `updated_on`
+  does not move with pull request activity. To find the pull requests active
+  on a day, query every repo's pull requests through `bkt api` with an
+  `updated_on` filter.
 - An empty listing can be a failed call; check the call succeeded before
   reporting that there are none.
 - `bkt pr create` defaults the target to the remote's default branch. Where
