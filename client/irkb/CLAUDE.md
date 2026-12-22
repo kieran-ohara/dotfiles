@@ -73,6 +73,12 @@ when work starts, In review at review, and Done on merge.
 
 A spike's findings go in the comment that closes its ticket.
 
+### Findings too rare to fix
+
+A finding counted and judged too rare to fix gets a ticket labelled
+`gather-data`, carrying the count, what the count cannot see, and the query to
+recount it.
+
 ### Stacks
 
 After a push, leave a `gh stack`'s structure as it is, and offer a rebase or
