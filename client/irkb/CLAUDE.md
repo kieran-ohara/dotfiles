@@ -86,6 +86,11 @@ When the work behind one pull request spans several concerns, raise it as a
 concern per layer, foundations at the bottom, and each layer green on its
 own.
 
+A stack reaches production when it merges. Build and check every layer against
+dev, and leave production steps, such as applying a migration to the
+production database, for the user to do once at merge. A layer is never held
+back waiting for one.
+
 After a push, leave a `gh stack`'s structure as it is, and offer a rebase or
 reorder rather than making one. If a change logically belongs on another
 layer of the stack, say so and leave it where it is.
