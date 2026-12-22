@@ -108,3 +108,13 @@ When cleaning up a finished feature:
   `git branch -d`'s merged-check refuses them.
 - Remote branches are usually auto-deleted on merge; confirm with
   `git ls-remote --heads origin '<pattern>'` before assuming they linger.
+
+## Environment
+
+Local env for every app-kit checkout and worktree comes from `~/src/irkb/.env`,
+loaded by `~/src/irkb/.mise.toml`. When a variable is missing, tell the user,
+for them to add it to `~/src/irkb/.env`. A package keeps only its
+`.env.example`: Next.js reads a package's `.env` for any variable the shell
+leaves unset, and the web-app's OpenNext build carries that file into the
+deployed bundle, so a copied example fills gaps with placeholders locally and
+can ship them.
