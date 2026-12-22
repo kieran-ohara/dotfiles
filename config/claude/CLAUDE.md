@@ -574,8 +574,7 @@ remotes.
   builds, linting, formatting, package managers and git alike - rather than
   `cd`-ing into a subdirectory. In a monorepo, reach a package through the
   package manager's workspace flag rather than a path into `node_modules/.bin/`.
-- Use `cd` only to get back to the repo root, or as a last resort when a tool
-  genuinely requires a specific directory.
+- Use `cd` only to get back to the repo root.
 
 ### PDFs
 
