@@ -72,7 +72,13 @@
       "Bash(git reset --hard*)",
       "Bash(git checkout .*)",
       "Bash(git checkout -- .*)",
-      "Bash(git clean -f*)"
+      "Bash(git clean -f*)",
+      "Bash(j issue comment add *)",
+      "Bash(bkt pr comment *)",
+      "Bash(bkt pr approve *)",
+      "Bash(gh pr comment *)",
+      "Bash(gh pr review *)",
+      "Bash(gh issue comment *)"
     ],
     "deny": [
       "Bash(j --debug*)",
