@@ -71,6 +71,16 @@ Records of a client's work are stored in Obsidian under `Work/<client>/`:
 `<day>` is `YYYY-MM-DD`. Each store has one writer. Every other session
 reads it and never writes to it.
 
+### Client environment
+
+A client's env comes from `~/src/<client>/.env` (a mounted 1Password
+Environment) and `~/src/<client>/.env.local`, loaded by
+`~/src/<client>/.mise.toml` for every repository and worktree beneath it.
+When a variable is missing, name it for the user to add there. A repository
+keeps only its `.env.example`: frameworks and bundlers read a `.env` they
+find beside the code, so a copied example fills gaps with placeholders and
+can ship them.
+
 ### Editing a CLAUDE.md
 
 Do not edit any CLAUDE.md as a side effect of other work. If an edit seems
