@@ -12,6 +12,7 @@ paths:
 
 - Do not use `as` type assertions to cast unvalidated data (e.g. `JSON.parse(x) as Foo`). Parse and validate at runtime instead (e.g. with Zod).
 - Avoid `any` — prefer `unknown` and narrow with type guards or schema validation.
+- Avoid `as const`. Where a literal type is needed, annotate with the named type (`const sorts: LeadSort[] = [...]`).
 
 ## Function Signatures
 
