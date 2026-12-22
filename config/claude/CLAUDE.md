@@ -28,6 +28,12 @@ When work runs through skills, say which skill and step produced each result as
 you report it, and say plainly when a step was done outside any skill or a
 skill step was skipped.
 
+### Design questions
+
+When interviewing me about a design, ask only what changes what the system
+does or who sees it. How it is built, which documents get updated and how the
+work is split belong to the plan and the task list, not to me.
+
 ### Commenting as the user
 
 Never post a comment, reply or review as the user on Jira, Bitbucket, GitHub,
