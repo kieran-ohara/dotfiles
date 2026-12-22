@@ -39,17 +39,27 @@ Copy is the spec's only where the request or a design supplies it. Where
 designs are still to come, the spec says what a message tells the reader, not
 its words.
 
-A spec states each behaviour once, in the acceptance scenario that tests it.
-A story's narrative says who wants what and why; a functional requirement
-carries only what no scenario does - a rule across scenarios, or a case none
-of them covers. No scenario asserts an absence - what does not appear.
+A spec states each behaviour once, in the acceptance scenario or table row
+that tests it. A story's narrative says who wants what and why; a functional
+requirement carries only what no scenario does - a rule across scenarios, or
+a case none of them covers. No scenario asserts an absence - what does not
+appear.
+
+Where several scenarios vary the same few conditions, write them as a
+decision table: a column per condition, a row per case, the outcome in the
+last column, and a dash where a condition does not matter. Each story's
+Acceptance Scenarios then names its rows rather than restating them. Where
+the outcome depends on an order, such as rules weighed in turn, the rows run
+in that order and one table can span stories. Copy goes in its own table,
+once per outcome. A functional requirement carries only what no row can show.
 
 A spec does not describe the system as it stands today - the dialog as it is now,
 "exactly as it does today". Existing behaviour carries on unless the request
 says otherwise, so a spec does not restate it, either as a comparison or as a
 scenario or requirement that it stay unchanged. Where the request changes
-something, the spec states the new behaviour. The evidence that prompted the
-work, such as production figures, may stay.
+something, the spec states the new behaviour. A figure that prompted the work
+may stay, in the sentence it supports. A list of evidence, or how a figure was
+obtained, goes in `research.md`.
 
 A user story is something the product's user experiences. Maintaining the
 product by a reviewed code change - adding an entry to a list, tuning a
