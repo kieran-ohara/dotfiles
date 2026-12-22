@@ -108,6 +108,11 @@ Merge past a reviewer's change request only when the user says so.
 
 After a merge, confirm the branch is gone from origin.
 
+## Deploying
+
+Deploy and verify a branch in sandpit. `dev` is a separate environment from
+sandpit; deploy there only when asked by name.
+
 ## Canonical model releases
 
 In `arden-canonical-model`, merging to `develop` only validates. The
