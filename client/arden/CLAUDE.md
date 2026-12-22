@@ -26,8 +26,8 @@ A ticket raised at New Request has to be stepped through each status to
 reach the one the work is at. "Cancelled", "Not a priority", "Additional
 Information required" and "Additional Work required" sit off the path.
 
-When a ticket reaches PR raised/updated, offer to add the pull request's
-link to it as a comment.
+When a ticket reaches PR raised/updated, add the pull request's link to
+it as a comment. This standing say-so covers only that link comment.
 
 ## Starting work
 
