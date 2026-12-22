@@ -66,7 +66,13 @@
       "Skill(specify:speckit-tasks)",
       "Skill(specify:speckit-implement)",
       "Bash(bkt pr merge *)",
-      "Bash(bkt pipeline run *)"
+      "Bash(bkt pipeline run *)",
+      "Bash(git config *)",
+      "Bash(git * --no-verify*)",
+      "Bash(git reset --hard*)",
+      "Bash(git checkout .*)",
+      "Bash(git checkout -- .*)",
+      "Bash(git clean -f*)"
     ],
     "deny": [
       "Bash(j --debug*)",

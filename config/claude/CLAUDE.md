@@ -305,15 +305,11 @@ a prerequisite to be quietly satisfied on the way to something else.
   rather than merging the trunk in. A branch already pushed then needs
   `git push --force-with-lease`: fine before a pull request exists, ask
   first once one is open.
-- Leave git config as it is.
-- Let hooks run; skip them (`--no-verify`) only when asked.
 - When commit signing fails because 1Password isn't serving ("failed to
   fill whole buffer"), commit unsigned with `--no-gpg-sign` rather than
   stopping to ask. During a rebase, `-c commit.gpgsign=false` is ignored,
   so commit the step with `--no-gpg-sign`, then `git rebase --continue`.
 - Make a new commit rather than amending one, unless asked to amend.
-- Ask before a command that discards work: `reset --hard`, `checkout .`,
-  `clean -f`.
 - Keep secrets and `.env` files out of commits.
 
 ### Staging Scope
