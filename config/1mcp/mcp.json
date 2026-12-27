@@ -84,6 +84,11 @@
         "Authorization": "Bearer ${TRANSCRIPTAPI_API_KEY}"
       },
       "tags": ["core"]
+    },
+    "blender": {
+      "command": "mcp-for-blender",
+      "args": [],
+      "tags": ["creative"]
     }
   }
 }
