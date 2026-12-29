@@ -1,17 +1,18 @@
 # Debugging a server that has stopped working
 
-1mcp logs to `/tmp/1mcp.out` (its own log) and `/tmp/1mcp.err` (stderr of
-every child server, prefixed by the child's pid). Start there:
+1mcp logs to `/tmp/1mcp.out`. Each child server's stderr goes into the same
+file as `message="[<server>] [<pid>] …"` lines; repeated lines are dropped
+and counted as `[<server>] Suppressed N backend stderr lines`.
+`/tmp/1mcp.err` holds only 1mcp's own warnings. Start there:
 
 ```bash
-grep '<server>' /tmp/1mcp.out | tail            # 1mcp's view: connected / failed
-grep -n '<server url>' /tmp/1mcp.err | tail     # find the child's pid
-grep -n '^\[<pid>\]' /tmp/1mcp.err | tail -40    # that child's own output
+grep '\[<server>\]' /tmp/1mcp.out | tail -40    # that child's own output
+grep -i '<server>' /tmp/1mcp.out | grep -E 'ERROR|failed' | tail
 ```
 
 Remote servers (any entry in `mcp.json` whose `command` is `mcp-remote`)
 authenticate with OAuth. mcp-remote caches tokens in
-`~/.mcp-auth/mcp-remote-<version>/<hash>_tokens.json`, one hash per server
+`~/.mcp-auth/mcp-remote-v1/<hash>_tokens.json`, one hash per server
 URL; the matching `<hash>_client_info.json` names the scopes, which is how
 to tell which hash is which server.
 
@@ -29,17 +30,18 @@ mcp-remote <server url>
 ```
 
 The standalone run writes to the same `<hash>` the 1mcp child reads, so no
-config changes are needed. Bumping `mcp-remote` in `config/mise/config.toml`
-starts a fresh `mcp-remote-<version>` directory, so expect every OAuth server
-to need this after an upgrade.
+config changes are needed. The `v1` in the directory names the store's
+layout, not the package version, so bumping `mcp-remote` keeps every
+server signed in.
 
 ## The consent page will not open
 
 When approving ends on "Safari can't open the page", mcp-remote's callback
-listener is gone. Each run picks a random port, registers
+listener is gone. Each run derives a port from the server URL (walking up to
+eight ports if it is taken), registers
 `http://localhost:<port>/oauth/callback` as the redirect, and listens only
-for that one flow. A stale `~/.mcp-auth/mcp-remote-<version>/*_lock.json`,
-whose pid is no longer alive, pins an old port:
+for that one flow. A stale `~/.mcp-auth/mcp-remote-v1/*_lock.json`, whose
+pid is no longer alive, pins an old port:
 
 ```bash
 cat ~/.mcp-auth/mcp-remote-*/*_lock.json      # pid and port
