@@ -110,3 +110,11 @@ region = eu-west-1
 # source_profile = arden-master
 # role_arn = arn:aws:iam::075153712722:role/ArdenAdministratorsRole
 # region = eu-west-1
+
+[profile agent-futt-booker-development]
+region = eu-west-2
+credential_process = /opt/homebrew/bin/aws_signing_helper credential-process --cert-selector Key=x509Serial,Value=7D5AED92AA97CF2FD921BA0B86FBB0FB1A34DD78 --trust-anchor-arn arn:aws:rolesanywhere:eu-west-2:226045122934:trust-anchor/ac3ace04-4f97-4ccb-adc6-8961543936ca --profile-arn arn:aws:rolesanywhere:eu-west-2:226045122934:profile/c82238f1-88fc-4e91-a88d-565312ba14b2 --role-arn arn:aws:iam::226045122934:role/Infrastructure-Platform-Agents-futt-booker
+
+[profile agent-futt-booker-production]
+region = eu-west-2
+credential_process = /opt/homebrew/bin/aws_signing_helper credential-process --cert-selector Key=x509Serial,Value=7D5AED92AA97CF2FD921BA0B86FBB0FB1A34DD78 --trust-anchor-arn arn:aws:rolesanywhere:eu-west-2:645614495521:trust-anchor/44b61ea7-c376-4f19-b68f-069e7ff3fcf3 --profile-arn arn:aws:rolesanywhere:eu-west-2:645614495521:profile/9500e516-fab6-497d-9ccd-c2d6d9e2e672 --role-arn arn:aws:iam::645614495521:role/Infrastructure-Platform-Agents-futt-booker
