@@ -7,7 +7,7 @@ node = "22"
 "npm:yaml-language-server" = "latest"
 
 # NPM/MCP
-"npm:@1mcp/agent" = "0.32.2"
+"npm:@1mcp/agent" = "0.42.0"
 "npm:@browserbasehq/mcp-server-browserbase" = "latest"
 "npm:@fredrika/mcp-mochi" = "latest"
 "npm:@mauricio.wolff/mcp-obsidian" = "latest"
