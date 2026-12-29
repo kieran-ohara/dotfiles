@@ -60,10 +60,28 @@ change as it is made rather than holding it locally - review happens on
 GitHub's diff, and the history gets squashed later. Push each commit on top
 of the branch's last push, so the pull request never needs a force-push.
 
-### Ticket status
+### Kanban board
 
-The board is the Kanban project. Statuses for the three moments: In progress
-when work starts, In review at review, and Done on merge.
+The board is the Kanban project. All design work is done by Claude, in the
+Lead Detail Explorations artifact.
+
+| Column | Enters when | Work done there | Skills | Leaves when |
+|---|---|---|---|---|
+| Backlog | The ticket is to be prioritised | None; waiting to be prioritised | - | It is prioritised |
+| Gathering Context | The ticket needs more product info | Gathering the product info | - | The ticket has the product info it needs |
+| Ready for Design | Building some UI needs a design | None; waiting for Claude | - | Claude picks it up |
+| In Design | Claude picks it up | Claude explores in Lead Detail Explorations and iterates with a human | `/design:gauntlet-research`, then `/design:gauntlet-loop` | The human is happy for it to be translated into Figma, and the agreed design is on the artifact's Inbox page |
+| Ready for Figma | The design is agreed | Claude builds it in Figma from the Inbox page, on request | - | The human is happy with the Figma version |
+| Ready for Dev | The Figma version is done | None; waiting for development | - | Work on it starts |
+| In progress | Work on it starts | It is being worked on | - | Its pull request goes into review |
+| In review | Its pull request is in review | Review of the pull request | - | The pull request merges |
+| Done | The pull request merges | None | - | - |
+
+Claude moves a card into In Design. The human moves it into Ready for Figma
+and into Ready for Dev.
+
+A card describes what someone sees on screen. Invisible behaviour - keyboard
+shortcuts, key presses, anything with no visual result - stays out of it.
 
 ### Spikes
 
