@@ -108,6 +108,13 @@ Merge past a reviewer's change request only when the user says so.
 
 After a merge, confirm the branch is gone from origin.
 
+## AWS
+
+Each environment's AWS profile:
+
+- **sandpit**: `arden-sandpit`
+- **dev** (and UAT, in the same account): `arden-dev`
+
 ## Deploying
 
 Deploy and verify a branch in sandpit. `dev` is a separate environment from
