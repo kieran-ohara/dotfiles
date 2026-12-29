@@ -582,6 +582,13 @@ To read, render, or extract content from PDFs, use the poppler CLI. It is
 available on `PATH` as a containerised tool (a `docker run` wrapper) — do not
 install poppler via Homebrew or `apt`.
 
+### Audio and video
+
+To probe, convert or combine audio and video, use `ffmpeg` and `ffprobe`. They
+are on `PATH` as containerised tools (a `docker run` wrapper) that see files
+under `$HOME` and the temp directories, and nothing else — do not install
+ffmpeg via Homebrew, `apt` or a Python package that bundles it.
+
 ### Mochi Cards
 
 Add tags to Mochi cards only when asked.

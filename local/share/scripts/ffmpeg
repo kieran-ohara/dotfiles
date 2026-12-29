@@ -1,0 +1,21 @@
+#!/bin/bash -e
+
+# Containerised ffmpeg. The entrypoint is derived from the script name, so one
+# image serves ffmpeg and ffprobe - symlink this file to expose another.
+#
+# $HOME and the temp trees are mounted at their real macOS locations, so
+# absolute paths under them resolve identically inside the container; paths
+# anywhere else (e.g. /Volumes) are not visible.
+
+tty_flag=""
+[ -t 0 ] && tty_flag="-t"
+
+docker run --rm -i $tty_flag \
+  -v "$HOME:$HOME" \
+  -v /private/tmp:/private/tmp \
+  -v /private/tmp:/tmp \
+  -v /private/var/folders:/private/var/folders \
+  -v /private/var/folders:/var/folders \
+  -w "$(pwd)" \
+  --entrypoint "$(basename "$0")" \
+  kieranbamforth/ffmpeg:latest "$@"
