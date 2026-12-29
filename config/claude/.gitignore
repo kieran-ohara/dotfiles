@@ -2,6 +2,7 @@
 .last-cleanup
 backups
 cache
+cc-plugin-buddy
 chrome
 computer-use.lock
 daemon-*
@@ -15,11 +16,14 @@ history.jsonl
 ide
 image-cache
 jobs
+keybindings.json
 mcp-needs-auth-cache.json
+orca-agent-view.json
 paste-cache
 plans
 plugins
 projects
+rm-guard
 session-env
 sessions
 settings.local.json
