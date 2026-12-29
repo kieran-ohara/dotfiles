@@ -1,5 +1,21 @@
 # Own repositories
 
+## AWS
+
+Each environment's AWS profile:
+
+- **development**: `development`
+- **production**: `production`
+- **deployments** (the pipeline account): `deployments`
+
+### Agents' access
+
+An agent with its own role uses its own profile for an environment in place
+of the one above:
+
+- **futt-booker**: development `agent-futt-booker-development`, production
+  `agent-futt-booker-production`
+
 ## Writing
 
 ### Diagrams
