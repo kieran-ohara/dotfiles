@@ -30,9 +30,17 @@ mcp-remote <server url>
 ```
 
 The standalone run writes to the same `<hash>` the 1mcp child reads, so no
-config changes are needed. The `v1` in the directory names the store's
-layout, not the package version, so bumping `mcp-remote` keeps every
-server signed in.
+config changes are needed.
+
+The store directory's name changes when mcp-remote changes its layout:
+0.1.x used `mcp-remote-<version>`, 0.20.0 uses `mcp-remote-v1`. A version
+that reads a new directory finds no tokens, registers a new client and
+waits for a browser sign-in, so every remote server goes Unauthorized at
+once. To carry the sign-ins over, copy each `<hash>_client_info.json` with
+its `<hash>_tokens.json` from the old directory into the new one, replacing
+the new client info (a refresh token works only for the client it was
+issued to). Delete that hash's `code_verifier_*` and `discovery_state_*`
+files from the new directory, then restart 1mcp.
 
 ## The consent page will not open
 
