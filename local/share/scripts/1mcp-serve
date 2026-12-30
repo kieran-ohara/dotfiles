@@ -1,0 +1,45 @@
+#!/bin/zsh
+# Runs 1mcp with its secrets from 1Password. When it stops on its own, asks
+# whether to restart it, so a locked 1Password does not become a respawn loop.
+#
+# Usage: 1mcp-serve   (started by the 1mcp launch agent)
+#
+# Exits 0 when the user chooses to leave 1mcp stopped; the launch agent
+# restarts only on a non-zero exit.
+
+env_file="$HOME/.config/1mcp/.env.tmpl"
+err_log=/tmp/1mcp.err
+
+recent_errors() {
+  local from=$1
+  local lines errors
+  lines=$(tail -c +$((from + 1)) "$err_log" 2>/dev/null \
+    | grep -vE 'DeprecationWarning|trace-deprecation|collects aggregate product usage')
+  errors=$(print -r -- "$lines" | grep -iE 'error|missing|not found|failed' | tail -n 3)
+  print -r -- "${errors:-$(print -r -- "$lines" | tail -n 3)}"
+}
+
+ask_to_restart() {
+  local message=$1
+  local escaped=${message//\\/\\\\}
+  escaped=${escaped//\"/\\\"}
+  osascript -e "button returned of (display dialog \"$escaped\" with title \"1mcp\" buttons {\"Leave Stopped\", \"Restart\"} default button \"Restart\" with icon caution)"
+}
+
+while true; do
+  offset=$(stat -f%z "$err_log" 2>/dev/null || print 0)
+
+  if ! command -v 1mcp >/dev/null; then
+    reason="1mcp is not installed. Run: mise install"
+  else
+    /opt/homebrew/bin/op run --env-file "$env_file" -- 1mcp serve
+    code=$?
+    reason="Exited with code $code.
+
+$(recent_errors "$offset")"
+  fi
+
+  print -u2 "1mcp-serve: 1mcp stopped: $reason"
+  choice=$(ask_to_restart "1mcp stopped. $reason") || exit 1
+  [[ $choice == Restart ]] || exit 0
+done

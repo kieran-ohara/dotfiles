@@ -97,10 +97,12 @@ Claude Desktop / Claude Code
 - `config/mise/config.toml` - 1mcp and the stdio MCP servers, as npm packages
 - `config/1mcp/.env.tmpl` - `op://` references for the servers' secrets
 - `os/macos/me.kieranbamforth.1mcp.plist` - Launch agent for 1mcp
+- `local/share/scripts/1mcp-serve` - what the launch agent runs
 
-The launch agent starts 1mcp under `op run --env-file` over `.env.tmpl`, so
-1mcp starts only while the 1Password app is running and unlocked. Otherwise
-`op` fails, launchd respawns it in a loop, and nothing listens on `:3050`.
+1mcp starts under `op run` over `.env.tmpl`, so only while the 1Password app
+is running and unlocked. When 1mcp stops, a dialog on the user's screen
+gives the reason and a Restart button; nothing listens on `:3050` until the
+user clicks it.
 
 **Helper function:** `claudeaddmcp` adds MCP servers to Claude Code with built-in support for common servers.
 
